@@ -126,6 +126,7 @@
   .lead-perk { margin-top: 20px; padding: 14px 16px; background: rgba(5,64,58,0.12); border-radius: 11px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
   .lead-success { display: none; text-align: center; padding: 20px 0; }
   .lead-success .check { width: 60px; height: 60px; margin: 0 auto 20px; border-radius: 50%; background: #27221A; color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .lead-success h3 { text-wrap: balance; }
   .lead-success p { font-size: 15.5px; line-height: 1.55; color: rgba(39,34,26,0.6); max-width: 36ch; margin: 0 auto; }
   .lead-form-card.submitted .lead-form-body { display: none; }
   .lead-form-card.submitted .lead-success { display: block; }
@@ -715,9 +716,10 @@
   </div>
   <div class="lead-success">
     <div class="check">&#10003;</div>
-    <h3>You're all set!</h3>
-    <p>Our team will reach out to <span class="lead-contact"></span> shortly with a personalized offer, free delivery, and your free steam generator gift.</p>
-    <p style="margin-top:14px;font-size:13px">P.S. We will call you from +353 (89) 446 0634 or contact you via our company email.</p>
+    <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>, for claiming your special offer!</h3>
+    <p>Our Irish distribution partner will be in touch via <span class="lead-contact"></span> to introduce you to the Fitosauna steam sauna and discuss your personalized offer.</p>
+    <p style="margin-top:14px">In the meantime, scroll down to view pricing, discover how it works and explore its benefits.</p>
+    <p style="margin-top:14px;font-size:13px">No obligation to purchase.</p>
   </div>
           <div class="lead-perk">From &euro;2,600 &middot; Free steam generator + EU shipping included</div>
         </div>
@@ -898,9 +900,10 @@
   </div>
   <div class="lead-success">
     <div class="check">&#10003;</div>
-    <h3>You're all set!</h3>
-    <p>Our team will reach out to <span class="lead-contact"></span> shortly with a personalized offer, free delivery, and your free steam generator gift.</p>
-    <p style="margin-top:14px;font-size:13px">P.S. We will call you from +353 (89) 446 0634 or contact you via our company email.</p>
+    <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>, for claiming your special offer!</h3>
+    <p>Our Irish distribution partner will be in touch via <span class="lead-contact"></span> to introduce you to the Fitosauna steam sauna and discuss your personalized offer.</p>
+    <p style="margin-top:14px">In the meantime, scroll down to view pricing, discover how it works and explore its benefits.</p>
+    <p style="margin-top:14px;font-size:13px">No obligation to purchase.</p>
   </div></div>
       </div>
     </div>
@@ -1191,6 +1194,9 @@ function submitLead(e, form) {
   console.log('[Fitosauna lead]', { name: name, phone: fullPhone, email: email, timestamp: new Date().toISOString() });
   var contactEl = card.querySelector('.lead-contact');
   if (contactEl) contactEl.textContent = email + ' or ' + fullPhone;
+  var firstName = name.split(/\s+/)[0];
+  var fnEl = card.querySelector('.lead-firstname'), fnWrap = card.querySelector('.lead-firstname-wrap');
+  if (fnEl && firstName) { fnEl.textContent = firstName; } else if (fnWrap) { fnWrap.style.display = 'none'; }
     card.classList.add('submitted');
   // WhatsApp consent: server-side call (private key stays on the server); live domain only
   if (window.location.hostname === 'special-offer.fitosauna.com') {
