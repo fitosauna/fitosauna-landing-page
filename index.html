@@ -296,6 +296,13 @@
   .product-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
   .product-head .name { font-weight: 600; font-size: 22px; }
   .product-head .price { font-weight: 600; font-size: 22px; color: var(--accent-dark); }
+  .product-head { align-items: flex-start; }
+  .product-head .price-wrap { display: flex; flex-direction: column; align-items: flex-end; flex: none; line-height: 1.15; }
+  .product-card { display: flex; flex-direction: column; }
+  .product-card .body { flex: 1; display: flex; flex-direction: column; }
+  .product-card .body .btn { margin-top: auto; }
+  .product-head .price-old { font-weight: 500; font-size: 15px; color: rgba(39,34,26,0.45); text-decoration: line-through; }
+  .product-card.no-bundles .bundle-label, .product-card.no-bundles .bundle-tabs { display: none; }
   .product-desc { font-size: 14px; line-height: 1.5; color: rgba(39,34,26,0.6); margin: 0 0 18px; }
   .bundle-label { font-size: 11px; letter-spacing: .6px; text-transform: uppercase; color: rgba(39,34,26,0.45); font-weight: 600; margin-bottom: 8px; }
   .bundle-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; padding: 4px; background: var(--surface); border-radius: 10px; margin-bottom: 16px; }
@@ -976,10 +983,9 @@ var PRODUCTS = [
     coverFit: [true, false, false],
     desc: 'More internal space and extra comfort, with a backrest included.',
     specs: [ { k: 'Size', v: '130×100×78 cm' }, { k: 'For whom', v: 'Up to 215 cm' }, { k: 'Tree', v: 'Thermo aspen' }, { k: 'Parts', v: 'Stainless steel' } ] },
-  // TODO: basePrice is a placeholder - confirm the real Essential price before this goes live.
-  { name: 'Cube', basePrice: 2900,
-    images: [['assets/cube-essential-closed-sm.jpg?v=1', 'assets/cube-essential-open-sm.jpg?v=1', 'assets/cube-essential-shelf-sm.jpg?v=1', 'assets/cube-essential-side-sm.jpg?v=1'], ['assets/cube-essential-closed-sm.jpg?v=1'], ['assets/cube-essential-closed-sm.jpg?v=1']],
-    coverFit: [true, true, true],
+  { name: 'Square', basePrice: 1990, oldPrice: 2200, noBundles: true,
+    images: [['assets/square-closed-sm.jpg?v=1', 'assets/square-open-sm.jpg?v=1', 'assets/square-shelf-sm.jpg?v=1', 'assets/square-side-sm.jpg?v=1']],
+    coverFit: [true],
     desc: 'A square cedar cabinet with a built-in shelf and a front door.',
     specs: [ { k: 'Size', v: '130×84×84 cm' }, { k: 'Walls', v: '40 mm' }, { k: 'Tree', v: 'Cedar' }, { k: 'Parts', v: 'Metal hardware' } ] }
 ];
@@ -1253,7 +1259,7 @@ function openProductLightbox(pIndex) {
   p.images.forEach(function (tierImages, tIndex) {
     tierImages.forEach(function (img) {
       flatImages.push(img);
-      flatLabels.push(BUNDLE_TIERS[tIndex].name + ' Bundle');
+      flatLabels.push(p.noBundles ? '' : BUNDLE_TIERS[tIndex].name + ' Bundle');
     });
   });
   var startIndex = 0;
@@ -1379,7 +1385,7 @@ var currentTierIndexes = [];
 var currentSubIndexes = [];
 PRODUCTS.forEach(function (p, pIndex) {
   var card = document.createElement('div');
-  card.className = 'product-card';
+  card.className = 'product-card' + (p.noBundles ? ' no-bundles' : '');
   card.innerHTML =
     '<div class="photo"><img alt="Fitosauna ' + esc(p.name) + '" onclick="openProductLightbox(' + pIndex + ')">' +
       '<button type="button" class="photo-arrow prev" aria-label="Previous bundle" onclick="event.stopPropagation(); cycleTier(' + pIndex + ', -1)">&#8249;</button>' +
@@ -1387,7 +1393,7 @@ PRODUCTS.forEach(function (p, pIndex) {
       '<div class="photo-dots"></div>' +
     '</div>' +
     '<div class="body">' +
-      '<div class="product-head"><div class="name">Fitosauna ' + esc(p.name) + '</div><div class="price"></div></div>' +
+      '<div class="product-head"><div class="name">Fitosauna ' + esc(p.name) + '</div><div class="price-wrap">' + (p.oldPrice ? '<span class="price-old">€' + p.oldPrice.toLocaleString('en-US') + '</span>' : '') + '<div class="price"></div></div></div>' +
       '<p class="product-desc">' + esc(p.desc) + '</p>' +
       '<div class="bundle-label">Choose your bundle</div>' +
       '<div class="bundle-tabs"></div>' +
@@ -1442,7 +1448,7 @@ PRODUCTS.forEach(function (p, pIndex) {
   }
   function render(tierIndex, dir) {
     renderPhoto(tierIndex, 0, dir);
-    var price = p.basePrice + BUNDLE_TIERS[tierIndex].delta;
+    var price = p.basePrice + (p.noBundles ? 0 : BUNDLE_TIERS[tierIndex].delta);
     priceEl.textContent = '€' + price.toLocaleString('en-US');
         tabsEl.querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('active', i === tierIndex); });
     var tier = BUNDLE_TIERS[tierIndex];
@@ -1450,7 +1456,7 @@ PRODUCTS.forEach(function (p, pIndex) {
     var additionalItems = tier.items.slice(2);
     function itemRow(it) { return '<div class="item-row"><span class="tick">&#10003;</span><span class="txt">' + esc(it) + '</span></div>'; }
     var boxesHtml = '<div class="bundle-box free"><div class="box-head">' + ICON_GIFT + '<span>Free with every sauna</span></div><div class="item-list">' + freeItems.map(itemRow).join('') + '</div></div>';
-    if (additionalItems.length) {
+    if (additionalItems.length && !p.noBundles) {
       boxesHtml += '<div class="bundle-box additional"><div class="box-head">' + ICON_PACKAGE + '<span>Additional items in ' + esc(tier.name) + ' bundle</span></div><div class="item-list">' + additionalItems.map(itemRow).join('') + '</div></div>';
     }
     itemsEl.innerHTML = boxesHtml;
@@ -1458,7 +1464,7 @@ PRODUCTS.forEach(function (p, pIndex) {
   }
   card.setAttribute('data-pindex', pIndex);
   card._renderPhoto = renderPhoto;
-  BUNDLE_TIERS.forEach(function (b, bIndex) {
+  (p.noBundles ? [] : BUNDLE_TIERS).forEach(function (b, bIndex) {
     var btn = document.createElement('button');
     btn.type = 'button'; btn.textContent = b.name;
     btn.onclick = function () { render(bIndex); };
@@ -1473,8 +1479,8 @@ function setProductPhoto(pIndex, subIndex) {
   card._renderPhoto(currentTierIndexes[pIndex], subIndex);
 }
 function cycleTier(pIndex, dir) {
-  var n = BUNDLE_TIERS.length;
   var p = PRODUCTS[pIndex];
+  var n = p.noBundles ? 1 : BUNDLE_TIERS.length;
   var tierIndex = currentTierIndexes[pIndex];
   var photos = p.images[tierIndex];
   var subIndex = currentSubIndexes[pIndex];
