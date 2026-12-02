@@ -1071,8 +1071,8 @@ function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').re
 // Priority: ?geo=nl|ie|eu in the ad URL  >  visitor IP  >  EU wording.
 var GEO_TEXT = {
   eu: { ship: 'EU shipping',                   shipTitle: 'EU Shipping',                   partner: 'official distribution partner',       contactRole: 'Official distribution partner',                       contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
-  nl: { ship: 'shipping to the Netherlands',   shipTitle: 'Shipping to the Netherlands',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
-  ie: { ship: 'shipping to Ireland',           shipTitle: 'Shipping to Ireland',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
+  nl: { ship: 'delivery anywhere in the Netherlands', shipTitle: 'Delivery Anywhere in the Netherlands',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
+  ie: { ship: 'delivery anywhere in Ireland',     shipTitle: 'Delivery Anywhere in Ireland',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
 };
 var GEO = 'eu';
 (function initGeo() {
