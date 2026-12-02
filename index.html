@@ -111,7 +111,8 @@
   .lead-form-card { background: var(--card); border: 1px solid rgba(39,34,26,0.12); border-radius: 22px; padding: clamp(26px,3vw,36px); box-shadow: 0 24px 60px rgba(39,34,26,0.08); scroll-margin-top: 78px; }
   .lead-form-card .eyebrow { margin-bottom: 6px; }
   .lead-form-card h2, .lead-form-card h3 { font-size: 26px; margin: 0 0 8px; }
-  .lead-form-card .sub { font-size: 14.5px; line-height: 1.5; color: rgba(39,34,26,0.85); margin: 0 0 22px; }
+  .lead-form-card .sub { font-size: 15px; line-height: 1.45; color: var(--ink); margin: 0 0 22px; padding: 12px 14px 12px 16px; background: rgb(251,241,223); border-left: 3px solid rgb(210,148,45); border-radius: 10px; font-weight: 500; }
+  .lead-form-card .sub strong { font-weight: 800; color: var(--accent); }
   form.lead-form { display: flex; flex-direction: column; gap: 14px; }
   form.lead-form label { display: block; font-size: 13px; font-weight: 600; color: rgba(39,34,26,0.6); margin-bottom: 6px; }
   form.lead-form input { width: 100%; padding: 14px 15px; border: 1.5px solid rgba(39,34,26,0.12); border-radius: 10px; font-family: 'Archivo', sans-serif; font-size: 15px; color: #27221A; background: var(--card); outline: none; box-sizing: border-box; }
@@ -712,7 +713,7 @@
         <div class="lead-form-card" id="lead-form">
   <div class="lead-form-body">
     <h2><span class="desktop-copy">Claim Your Personal Offer</span><span class="mobile-copy">Claim Your Personal Offer</span></h2>
-<p class="sub"><span class="desktop-copy">Don&rsquo;t miss our <strong>biggest offer of the year</strong> and get <strong>free <span class="geo-ship">EU shipping</span></strong> plus a <strong>complimentary steam generator</strong> (worth &euro;150)!</span><span class="mobile-copy">Don&rsquo;t miss our <strong>biggest offer of the year</strong>: <strong>free <span class="geo-ship">EU shipping</span></strong> + a <strong>complimentary steam generator</strong> (&euro;150 value)!</span></p>    <form class="lead-form" onsubmit="submitLead(event, this)">
+<p class="sub">Our <strong>biggest offer of the year</strong>: <strong>free delivery</strong> + a <strong>free steam generator</strong>!</p>    <form class="lead-form" onsubmit="submitLead(event, this)">
       <div>
         <label for="name-1">Name</label>
         <input type="text" id="name-1" name="name" placeholder="Your name">
@@ -905,7 +906,7 @@
         <div class="lead-form-card" id="lead-form-2">
   <div class="lead-form-body">
         <h3>Claim Your Personal Offer</h3>
-    <p class="sub">Don&rsquo;t miss our <strong>biggest offer of the year</strong> and get <strong>free <span class="geo-ship">EU shipping</span></strong> plus a <strong>complimentary steam generator</strong> (worth &euro;150)!</p>
+    <p class="sub">Our <strong>biggest offer of the year</strong>: <strong>free delivery</strong> + a <strong>free steam generator</strong>!</p>
     <form class="lead-form" onsubmit="submitLead(event, this)">
       <div><label for="name-2">Name</label><input type="text" id="name-2" name="name" placeholder="Your name"></div>
       <div><label for="phone-2">Phone Number</label><div class="phone-group">
