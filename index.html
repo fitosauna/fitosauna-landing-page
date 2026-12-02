@@ -666,7 +666,7 @@
           <span class="desktop-copy">30-day Money-back Guarantee</span>
           <span class="mobile-copy">30-day Guarantee</span>
           <span>5-year Warranty</span>
-          <span>Free EU Shipping</span>
+          <span class="geo-pill">Free EU Shipping</span>
           <span>Payment on Delivery</span>
           <span class="wide desktop-copy">1,000+ Customers in 30+ Countries</span>
           <span class="wide mobile-copy">1,000+ Customers, 30+ Countries</span>
@@ -676,7 +676,7 @@
         <div class="lead-form-card" id="lead-form">
   <div class="lead-form-body">
     <h2><span class="desktop-copy">Claim Your Personal Offer</span><span class="mobile-copy">Claim Your Personal Offer</span></h2>
-<p class="sub"><span class="desktop-copy">Get <strong>free EU shipping</strong> (worth &euro;400) and a <strong>complimentary steam generator</strong> (worth &euro;150) with your purchase.</span><span class="mobile-copy">Fill the form to get <strong>free EU shipping</strong> (&euro;400 value) + a <strong>complimentary steam generator</strong> (&euro;150 value).</span></p>    <form class="lead-form" onsubmit="submitLead(event, this)">
+<p class="sub"><span class="desktop-copy">Get <strong>free <span class="geo-ship">EU shipping</span></strong> and a <strong>complimentary steam generator</strong> (worth &euro;150) with your purchase.</span><span class="mobile-copy">Fill the form to get <strong>free <span class="geo-ship">EU shipping</span></strong> + a <strong>complimentary steam generator</strong> (&euro;150 value).</span></p>    <form class="lead-form" onsubmit="submitLead(event, this)">
       <div>
         <label for="name-1">Name</label>
         <input type="text" id="name-1" name="name" placeholder="Your name">
@@ -709,8 +709,8 @@
       <div class="error"></div>
       <button type="submit" class="submit-btn"><span class="desktop-copy">Claim My Offer</span><span class="mobile-copy">Claim My Offer</span></button>
                   <div class="hero-mobile-note">
-        <strong>Only <span class="stock-count">7</span> saunas left in the current offer</strong>
-                <span>Takes less than a minute to secure your current offer while stock lasts.</span>
+        <strong>Claim today and we reserve your offer for 7 days.</strong>
+                <span>Takes less than a minute, no payment.</span>
          <span>By claiming this offer, I agree that SIA Fitosauna or its authorized distributor may contact me by email, phone and WhatsApp. I can opt out anytime.</span>
       </div>
     </form>
@@ -718,11 +718,12 @@
   <div class="lead-success">
     <div class="check">&#10003;</div>
     <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>, for claiming your special offer!</h3>
-    <p>Our Irish distribution partner will be in touch via <span class="lead-contact"></span> to introduce you to the Fitosauna steam sauna and discuss your personalized offer.</p>
+    <p><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
+    <p style="margin-top:14px">Our <span class="geo-partner">official distribution partner</span> will be in touch to introduce you to the Fitosauna steam sauna and discuss your personalized offer.</p>
     <p style="margin-top:14px">In the meantime, scroll down to view pricing, discover how it works and explore its benefits.</p>
     <p style="margin-top:14px;font-size:13px">No obligation to purchase.</p>
   </div>
-          <div class="lead-perk">From &euro;2,600 &middot; Free steam generator + EU shipping included</div>
+          <div class="lead-perk">From &euro;2,600 &middot; Free steam generator + <span class="geo-ship">EU shipping</span> included</div>
         </div>
       </div>
     </div>
@@ -739,7 +740,7 @@
           <img src="assets/trust-fsc-wood.png?v=2" alt="FSC-certified wood">
         </div>
         <div class="trust-logo-item">
-          <img src="assets/trust-eu-shipping.png" alt="Ships across the EU - tracked and insured">
+          <img id="trust-shipping-img" src="assets/trust-eu-shipping.png" alt="Ships across the EU - tracked and insured">
         </div>
       </div>
 
@@ -835,10 +836,10 @@
       <h2>Handcrafted From High Quality Thermo Wood</h2>
     </div>
     <div style="margin-bottom:28px;padding:14px 20px;background:rgba(5,64,58,0.1);border:1px solid rgba(5,64,58,0.25);border-radius:12px;text-align:center;font-size:14.5px;font-weight:600;color:var(--accent-dark);">
-            Pre-season warehouse sale &ndash; last <span class="stock-count">7</span> saunas available with <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">free shipping</span> and a <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">complimentary steam generator</span>.
+            <strong>Christmas offer:</strong> <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">free <span class="geo-ship">EU shipping</span></span> and a <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">complimentary steam generator</span> (worth &euro;150) with every sauna. <strong>Claim today and we reserve it for 7 days.</strong>
     </div>
         <div class="products-grid" id="products-grid"></div>
-    <div class="products-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Claim now to secure the current offer - no payment required</span></div>
+    <div class="products-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Claim today to secure your Christmas offer for 7 days: free shipping + free steam generator. No payment required.</span></div>
   </section>
 
   <!-- TESTIMONIALS -->
@@ -861,14 +862,14 @@
     <div class="wrap" style="padding:0">
       <div class="head">
         <h2>Bring Spa-Level Wellness Home</h2>
-        <p>Free EU shipping &middot; Free steam generator &middot; 30-day money-back guarantee</p>
+        <p>Free <span class="geo-ship">EU shipping</span> &middot; Free steam generator &middot; 30-day money-back guarantee</p>
       </div>
       <div class="final-cta-grid">
         <div class="final-cta-photo"><img src="assets/final-cta-photo-sm.jpg" alt="Fitosauna customer" onclick="openLightbox(['assets/final-cta-photo-sm.jpg'],0)"></div>
         <div class="lead-form-card" id="lead-form-2">
   <div class="lead-form-body">
         <h3>Claim Your Personal Offer</h3>
-    <p class="sub">Get <strong>free EU shipping</strong> (worth &euro;400) and a <strong>complimentary steam generator</strong> (worth &euro;150) with your purchase.</p>
+    <p class="sub">Get <strong>free <span class="geo-ship">EU shipping</span></strong> and a <strong>complimentary steam generator</strong> (worth &euro;150) with your purchase.</p>
     <form class="lead-form" onsubmit="submitLead(event, this)">
       <div><label for="name-2">Name</label><input type="text" id="name-2" name="name" placeholder="Your name"></div>
       <div><label for="phone-2">Phone Number</label><div class="phone-group">
@@ -893,7 +894,7 @@
       <div class="error"></div>
                   <button type="submit" class="submit-btn">Claim My Offer Now</button>
       <div class="hero-mobile-note">
-        <strong>No payment. No obligation. Submit the form now to lock in your special offer.</strong>
+        <strong>No payment. No obligation. Submit now and your Christmas offer is held for 7 days.</strong>
                 <span>If you&rsquo;d like help before deciding, we&rsquo;re happy to answer your questions.</span>
          <span>By claiming this offer, I agree that SIA Fitosauna or its authorized distributor may contact me by email, phone and WhatsApp. I can opt out anytime.</span>
       </div>
@@ -902,7 +903,8 @@
   <div class="lead-success">
     <div class="check">&#10003;</div>
     <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>, for claiming your special offer!</h3>
-    <p>Our Irish distribution partner will be in touch via <span class="lead-contact"></span> to introduce you to the Fitosauna steam sauna and discuss your personalized offer.</p>
+    <p><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
+    <p style="margin-top:14px">Our <span class="geo-partner">official distribution partner</span> will be in touch to introduce you to the Fitosauna steam sauna and discuss your personalized offer.</p>
     <p style="margin-top:14px">In the meantime, scroll down to view pricing, discover how it works and explore its benefits.</p>
     <p style="margin-top:14px;font-size:13px">No obligation to purchase.</p>
   </div></div>
@@ -1028,6 +1030,40 @@ var FAQS = [
 
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
+// ---- Localisation: Netherlands / Ireland / EU default ----
+// Priority: ?geo=nl|ie|eu in the ad URL  >  visitor IP  >  EU wording.
+var GEO_TEXT = {
+  eu: { ship: 'EU shipping',                   shipTitle: 'EU Shipping',                   partner: 'official distribution partner',       badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
+  nl: { ship: 'shipping to the Netherlands',   shipTitle: 'Shipping to the Netherlands',   partner: 'official distribution partner',       badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
+  ie: { ship: 'shipping to Ireland',           shipTitle: 'Shipping to Ireland',           partner: 'official Irish distribution partner', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
+};
+var GEO = 'eu';
+(function initGeo() {
+  var fromUrl = '';
+  try { fromUrl = (new URLSearchParams(window.location.search).get('geo') || '').toLowerCase(); } catch (e) {}
+  if (!GEO_TEXT[fromUrl]) { try { fromUrl = sessionStorage.getItem('fs_geo') || ''; } catch (e) {} }
+  if (GEO_TEXT[fromUrl]) GEO = fromUrl;
+})();
+function geoText(key) { return GEO_TEXT[GEO][key]; }
+function applyGeo() {
+  var t = GEO_TEXT[GEO];
+  document.querySelectorAll('.geo-ship').forEach(function (el) { el.textContent = t.ship; });
+  document.querySelectorAll('.geo-pill').forEach(function (el) { el.textContent = 'Free ' + t.shipTitle; });
+  document.querySelectorAll('.geo-partner').forEach(function (el) { el.textContent = t.partner; });
+  var img = document.getElementById('trust-shipping-img');
+  if (img) { img.src = t.badge; img.alt = t.alt; }
+}
+function setGeo(code) {
+  if (!GEO_TEXT[code]) code = 'eu';
+  GEO = code;
+  try { sessionStorage.setItem('fs_geo', code); } catch (e) {}
+  applyGeo();
+}
+// Offer is reserved for 7 days from sign-up
+function offerUntilDate() { var d = new Date(); d.setDate(d.getDate() + 7); return d; }
+function formatOfferDate(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+['nl', 'ie'].forEach(function (c) { var i = new Image(); i.src = GEO_TEXT[c].badge; });
+
 // ---- Custom phone country-code dropdown ----
 function renderCodeOption(c) {
   return '<div class="dd-option" onclick="selectCountryCode(this)" data-iso="' + c.iso + '" data-code="' + c.code + '"><img loading="lazy" src="https://flagcdn.com/24x18/' + c.iso + '.png" alt=""><span class="dd-name">' + esc(c.name) + '</span><span class="dd-dial">' + c.code + '</span></div>';
@@ -1055,21 +1091,29 @@ document.addEventListener('click', function(e) {
   document.querySelectorAll('.code-dd.open').forEach(function(dd) { if (!dd.contains(e.target)) dd.classList.remove('open'); });
 });
 
-// ---- Detect visitor's country to preselect phone code ----
+// ---- Detect visitor's country: preselect phone code + localise the page ----
+function setPhoneCountry(match) {
+  ['dd-1', 'dd-2'].forEach(function(id) {
+    var dd = document.getElementById(id);
+    if (!dd) return;
+    dd.querySelector('.dd-toggle img').src = 'https://flagcdn.com/24x18/' + match.iso + '.png';
+    dd.querySelector('.dd-toggle .dd-code').textContent = match.code;
+    dd.querySelector('input[type=hidden]').value = match.code;
+  });
+}
+function countryByIso(iso) { return COUNTRIES.filter(function(c) { return c.iso === iso; })[0]; }
 (function detectCountryCode() {
+  var forced = '';
+  try { forced = (new URLSearchParams(window.location.search).get('geo') || '').toLowerCase(); } catch (e) {}
+  if (forced === 'nl' || forced === 'ie') { setPhoneCountry(countryByIso(forced)); return; }  // ad URL decides, no IP lookup needed
   fetch('https://ipapi.co/json/').then(function(r) { return r.json(); }).then(function(data) {
     var iso = (data && data.country_code || '').toLowerCase();
-    var match = COUNTRIES.filter(function(c) { return c.iso === iso; })[0];
-    if (!match) return;
-    ['dd-1', 'dd-2'].forEach(function(id) {
-      var dd = document.getElementById(id);
-      if (!dd) return;
-      dd.querySelector('.dd-toggle img').src = 'https://flagcdn.com/24x18/' + match.iso + '.png';
-      dd.querySelector('.dd-toggle .dd-code').textContent = match.code;
-      dd.querySelector('input[type=hidden]').value = match.code;
-    });
+    if (!forced) setGeo(iso === 'nl' || iso === 'ie' ? iso : 'eu');
+    var match = countryByIso(iso);
+    if (match) setPhoneCountry(match);
   }).catch(function() {});
 })();
+applyGeo();
 
 // ---- Header / mobile menu ----
 function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
@@ -1193,8 +1237,9 @@ function submitLead(e, form) {
     video_pct: ENG.videoPct
   };
   console.log('[Fitosauna lead]', { name: name, phone: fullPhone, email: email, timestamp: new Date().toISOString() });
-  var contactEl = card.querySelector('.lead-contact');
-  if (contactEl) contactEl.textContent = email + ' or ' + fullPhone;
+  var untilDate = offerUntilDate();
+  card.querySelectorAll('.offer-until').forEach(function (el) { el.textContent = formatOfferDate(untilDate); });
+  var untilIso = untilDate.toISOString().slice(0, 10);
   var firstName = name.split(/\s+/)[0];
   var fnEl = card.querySelector('.lead-firstname'), fnWrap = card.querySelector('.lead-firstname-wrap');
   if (fnEl && firstName) { fnEl.textContent = firstName; } else if (fnWrap) { fnWrap.style.display = 'none'; }
@@ -1219,7 +1264,9 @@ function submitLead(e, form) {
       lp_scroll_pct: lp.scroll_pct,
       lp_video_watched_pct: lp.video_pct,
       utm_campaign: utms.utm_campaign || '',
-      utm_content: utms.utm_content || ''
+      utm_content: utms.utm_content || '',
+      lp_country: GEO,
+      offer_valid_until: untilIso
     });
   }
   // Klaviyo profile properties (queue-safe: replayed when the Klaviyo script loads)
@@ -1232,7 +1279,9 @@ function submitLead(e, form) {
     'LP scroll %': lp.scroll_pct,
     'LP video watched %': lp.video_pct,
     'Lead UTM campaign': utms.utm_campaign || '',
-    'Lead UTM content': utms.utm_content || ''
+    'Lead UTM content': utms.utm_content || '',
+    'Lead LP country': GEO,
+    'Offer valid until': untilIso
   }]);
   try { localStorage.setItem('fs_lead', JSON.stringify({ id: leadId, email: email, ts: Date.now() })); } catch (err) {}
 }
@@ -1503,7 +1552,7 @@ PRODUCTS.forEach(function (p, pIndex) {
     var tier = BUNDLE_TIERS[tierIndex];
     var freeItems = tier.items.slice(0, 2);
     var additionalItems = tier.items.slice(2);
-    function itemRow(it) { return '<div class="item-row"><span class="tick">&#10003;</span><span class="txt">' + esc(it) + '</span></div>'; }
+    function itemRow(it) { var txt = (it === 'Free EU shipping') ? 'Free <span class="geo-ship">' + esc(geoText('ship')) + '</span>' : esc(it); return '<div class="item-row"><span class="tick">&#10003;</span><span class="txt">' + txt + '</span></div>'; }
     var boxesHtml = '<div class="bundle-box free"><div class="box-head">' + ICON_GIFT + '<span>Free with every sauna</span></div><div class="item-list">' + freeItems.map(itemRow).join('') + '</div></div>';
     if (additionalItems.length && !p.noBundles) {
       boxesHtml += '<div class="bundle-box additional"><div class="box-head">' + ICON_PACKAGE + '<span>Additional items in ' + esc(tier.name) + ' bundle</span></div><div class="item-list">' + additionalItems.map(itemRow).join('') + '</div></div>';
