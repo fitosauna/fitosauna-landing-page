@@ -683,7 +683,7 @@
       <a href="#reviews" onclick="closeMenu()">Reviews</a>
       <a href="#sauna-options" onclick="closeMenu()">Sauna Options</a>
       <a href="#faq" onclick="closeMenu()">FAQ</a>
-      <a href="tel:+353899440170" class="geo-ie-only" hidden onclick="closeMenu();window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO,source:'menu'})">Call David: +353 89 944 0170</a>
+      <a href="tel:+353899440170" class="geo-ie-only" hidden onclick="closeMenu();window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO,source:'menu'})">Call David: 089 944 0170</a>
       <a href="#lead-form" class="btn" onclick="scrollToLead(event)">Claim My Offer</a>
     </div>
   </header>
@@ -698,7 +698,7 @@
       <div>
         <div class="hero-badge"><span class="desktop-copy">Handcrafted in Europe &middot; Since 2020</span><span class="mobile-copy">Handcrafted in Europe</span></div>
         <h1><span class="desktop-copy">Your Private Home Sauna for Lifelong Well-Being</span><span class="mobile-copy">Your Private Home Sauna</span></h1>
-        <p class="hero-sub"><span class="desktop-copy">A compact steam sauna that fits in just 1 m&sup2; - full spa-level relaxation at home, with no construction, no plumbing, and none of the five-figure price tag.</span><span class="mobile-copy">Spa-level steam at home in just 1 m&sup2; - no plumbing or construction. From &euro;2,600.</span></p>
+        <p class="hero-sub"><span class="desktop-copy geo-hero-d">A compact steam sauna that fits in just 1 m&sup2; - full spa-level relaxation at home, with no construction, no plumbing, and none of the five-figure price tag.</span><span class="mobile-copy geo-hero-m">Spa-level steam at home in just 1 m&sup2; - no plumbing or construction. From &euro;2,600.</span></p>
         <div class="hero-pills">
           <span class="desktop-copy">30-day Money-back Guarantee</span>
           <span class="mobile-copy">30-day Guarantee</span>
@@ -968,7 +968,7 @@
           <div class="contact-role geo-contact-role">Official distribution partner</div>
           <div class="contact-loc geo-contact-loc" hidden></div>
           <p>After you claim your offer, David will call you to answer your questions and talk you through your options.</p>
-          <a class="contact-phone geo-ie-only" hidden href="tel:+353899440170" onclick="window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+353 89 944 0170</a>
+          <a class="contact-phone geo-ie-only" hidden href="tel:+353899440170" onclick="window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>089 944 0170</a>
         </div>
       </div>
       <div class="contact-card contact-hq">
@@ -1092,9 +1092,9 @@ function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').re
 // ---- Localisation: Netherlands / Ireland / EU default ----
 // Priority: ?geo=nl|ie|eu in the ad URL  >  visitor IP  >  EU wording.
 var GEO_TEXT = {
-  eu: { ship: 'EU shipping',                   pillFull: 'Free EU Shipping', pillMini: 'Free EU Shipping', flag: 'eu', partner: 'official distribution partner',       contactRole: 'Official distribution partner',                       contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
-  nl: { ship: 'delivery anywhere in the Netherlands', pillFull: 'Free Delivery in the Netherlands', pillMini: 'Free delivery', flag: 'nl',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
-  ie: { ship: 'delivery anywhere in Ireland',     pillFull: 'Free Delivery in Ireland', pillMini: 'Free delivery', flag: 'ie',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
+  eu: { ship: 'EU shipping',                   pillFull: 'Free EU Shipping', pillMini: 'Free EU Shipping', flag: 'eu', heroD: '', heroM: '', partner: 'official distribution partner',       contactRole: 'Official distribution partner',                       contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
+  nl: { ship: 'delivery anywhere in the Netherlands', pillFull: 'Free Delivery in the Netherlands', pillMini: 'Free delivery', flag: 'nl', heroD: 'A compact steam sauna that fits in just 1 m\u00b2 - perfect for Dutch homes. No garden needed: place it in any room indoors, with no construction and no plumbing.', heroM: 'Perfect for Dutch homes - no garden needed, place it in any room indoors. From \u20ac2,600.',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
+  ie: { ship: 'delivery anywhere in Ireland',     pillFull: 'Free Delivery in Ireland', pillMini: 'Free delivery', flag: 'ie', heroD: 'A compact steam sauna that fits in just 1 m\u00b2 - perfect for Irish homes. No garden needed: place it in any room indoors, with no construction and no plumbing.', heroM: 'Perfect for Irish homes - no garden needed, place it in any room indoors. From \u20ac2,600.',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
 };
 var GEO = 'eu';
 (function initGeo() {
@@ -1114,6 +1114,12 @@ function applyGeo() {
   });
   document.querySelectorAll('.geo-partner').forEach(function (el) { el.textContent = t.partner; });
   document.body.classList.toggle('geo-ie', GEO === 'ie');
+  [['.geo-hero-d', t.heroD], ['.geo-hero-m', t.heroM]].forEach(function (p) {
+    var el = document.querySelector(p[0]);
+    if (!el) return;
+    if (el.dataset.orig === undefined) el.dataset.orig = el.textContent;
+    el.textContent = p[1] || el.dataset.orig;
+  });
   if (typeof renderTestimonials === 'function' && document.getElementById('reviews-scroll').children.length) renderTestimonials();
   document.querySelectorAll('.geo-ie-only').forEach(function (el) { el.hidden = (GEO !== 'ie'); });
   document.querySelectorAll('.geo-contact-role').forEach(function (el) { el.textContent = t.contactRole; });
