@@ -1,0 +1,70 @@
+name: Deploy to SiteGround
+
+# Copies index.html, favicon.svg and assets/ to the SiteGround web root of special-offer.fitosauna.com.
+# - Never deletes anything on the server (rsync without --delete), so server-only files such as
+#   api/whatsapp-consent.php are left alone.
+# - Start it manually: GitHub -> Actions -> "Deploy to SiteGround" -> Run workflow.
+#   "dry_run" (default ON) only lists what would be uploaded.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: only list what would be uploaded, change nothing on the server"
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-siteground
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.SG_SSH_PASSPHRASE }}
+          SSH_HOST: ${{ secrets.SG_HOST }}
+          SSH_PORT: ${{ secrets.SG_PORT }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          # Rebuild a valid key file even if the secret lost its line breaks (no secret is printed)
+          RAW=$(printf '%s' "$SSH_KEY" | tr -d '\r')
+          if [ -z "$RAW" ]; then echo "ERROR: SG_SSH_KEY is empty."; exit 1; fi
+          case "$RAW" in
+            ssh-*|ecdsa-*) echo "ERROR: SG_SSH_KEY holds the PUBLIC key. It must be the PRIVATE key (-----BEGIN ...)."; exit 1;;
+          esac
+          HEADER=$(printf '%s' "$RAW" | grep -oE -- '-----BEGIN [A-Z ]+-----' | head -n 1)
+          FOOTER=$(printf '%s' "$RAW" | grep -oE -- '-----END [A-Z ]+-----' | head -n 1)
+          BODY=$(printf '%s' "$RAW" | sed -E 's/-----(BEGIN|END) [A-Z ]+-----//g' | tr -d ' \n\t')
+          if [ -z "$HEADER" ] || [ -z "$FOOTER" ] || [ -z "$BODY" ]; then echo "SG_SSH_KEY does not look like a private key"; exit 1; fi
+          { echo "$HEADER"; printf '%s' "$BODY" | fold -w 70; echo; echo "$FOOTER"; } > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # drop the passphrase from the temporary copy (the runner is discarded afterwards)
+          ssh-keygen -p -P "$SSH_PASSPHRASE" -N "" -f ~/.ssh/deploy_key
+          SSH_HOST=$(printf '%s' "$SSH_HOST" | tr -d ' \r\n\t')
+          SSH_PORT=$(printf '%s' "$SSH_PORT" | tr -d ' \r\n\t')
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Upload (rsync, never deletes)
+        env:
+          SSH_USER: ${{ secrets.SG_USER }}
+          SSH_HOST: ${{ secrets.SG_HOST }}
+          SSH_PORT: ${{ secrets.SG_PORT }}
+          REMOTE_PATH: ${{ secrets.SG_PATH }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          SSH_USER=$(printf '%s' "$SSH_USER" | tr -d ' \r\n\t')
+          SSH_HOST=$(printf '%s' "$SSH_HOST" | tr -d ' \r\n\t')
+          SSH_PORT=$(printf '%s' "$SSH_PORT" | tr -d ' \r\n\t')
+          REMOTE_PATH=$(printf '%s' "$REMOTE_PATH" | tr -d ' \r\n\t')
+          REMOTE_PATH="${REMOTE_PATH%/}"
+          if [ -z "$REMOTE_PATH" ]; then echo "ERROR: SG_PATH is empty"; exit 1; fi
+          FLAGS="-rlvz --checksum --itemize-changes"
+          if [ "$DRY_RUN" = "true" ]; then FLAGS="$FLAGS --dry-run"; echo ">>> DRY RUN: nothing will be changed"; fi
+          SSH="ssh -o IdentitiesOnly=yes -o BatchMode=yes -i $HOME/.ssh/deploy_key -p $SSH_PORT"
+          rsync $FLAGS -e "$SSH" index.html favicon.svg "$SSH_USER@$SSH_HOST:$REMOTE_PATH/"
+          rsync $FLAGS -e "$SSH" assets/ "$SSH_USER@$SSH_HOST:$REMOTE_PATH/assets/"
