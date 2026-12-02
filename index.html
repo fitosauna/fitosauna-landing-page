@@ -365,6 +365,22 @@
   .final-cta .lead-form-card { box-shadow: 0 24px 60px rgba(0,0,0,.25); }
 
   /* FAQ */
+  /* Local contact + HQ */
+  .contact-section { background: var(--surface); }
+  .contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; max-width: 980px; }
+  .contact-card { background: var(--card); border: 1px solid rgba(39,34,26,0.10); border-radius: 18px; padding: 28px; }
+  .contact-person { display: flex; gap: 22px; align-items: center; }
+  .contact-photo { width: 128px; height: 128px; flex: none; border-radius: 50%; object-fit: cover; border: 3px solid var(--surface); box-shadow: 0 0 0 1px rgba(39,34,26,0.15); }
+  .contact-eyebrow { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+  .contact-card h3 { font-size: 26px; line-height: 1.15; }
+  .contact-role { margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--accent-dark); }
+  .contact-loc { margin-top: 2px; font-size: 14px; color: rgba(39,34,26,0.6); }
+  .contact-card p { margin-top: 12px; font-size: 15px; line-height: 1.55; color: rgba(39,34,26,0.7); }
+  @media (max-width: 780px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-person { flex-direction: column; text-align: center; }
+    .contact-card { padding: 24px 20px; }
+  }
   .faq-section { background: var(--card); border-top: 1px solid rgba(39,34,26,0.12); border-bottom: 1px solid rgba(39,34,26,0.12); }
   .faq-wrap { max-width: 820px; margin: 0 auto; padding: clamp(56px,7vw,96px) clamp(20px,4vw,56px); }
   .faq-wrap .head { text-align: center; margin-bottom: 40px; }
@@ -836,10 +852,10 @@
       <h2>Handcrafted From High Quality Thermo Wood</h2>
     </div>
     <div style="margin-bottom:28px;padding:14px 20px;background:rgba(5,64,58,0.1);border:1px solid rgba(5,64,58,0.25);border-radius:12px;text-align:center;font-size:14.5px;font-weight:600;color:var(--accent-dark);">
-            <strong>Christmas offer:</strong> <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">free <span class="geo-ship">EU shipping</span></span> and a <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">complimentary steam generator</span> (worth &euro;150) with every sauna. <strong>Claim today and we reserve it for 7 days.</strong>
+            <strong>Hot winter offer:</strong> <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">free <span class="geo-ship">EU shipping</span></span> and a <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">complimentary steam generator</span> (worth &euro;150) with every sauna. <strong>Claim today and we reserve it for 7 days.</strong>
     </div>
         <div class="products-grid" id="products-grid"></div>
-    <div class="products-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Claim today to secure your Christmas offer for 7 days: free shipping + free steam generator. No payment required.</span></div>
+    <div class="products-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Claim today to secure your winter offer for 7 days: free shipping + free steam generator. No payment required.</span></div>
   </section>
 
   <!-- TESTIMONIALS -->
@@ -894,7 +910,7 @@
       <div class="error"></div>
                   <button type="submit" class="submit-btn">Claim My Offer Now</button>
       <div class="hero-mobile-note">
-        <strong>No payment. No obligation. Submit now and your Christmas offer is held for 7 days.</strong>
+        <strong>No payment. No obligation. Submit now and your winter offer is held for 7 days.</strong>
                 <span>If you&rsquo;d like help before deciding, we&rsquo;re happy to answer your questions.</span>
          <span>By claiming this offer, I agree that SIA Fitosauna or its authorized distributor may contact me by email, phone and WhatsApp. I can opt out anytime.</span>
       </div>
@@ -917,6 +933,27 @@
     <div class="faq-wrap">
       <div class="head"><h2>Frequently Asked Questions</h2></div>
       <div id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- LOCAL CONTACT -->
+  <section id="contact" class="contact-section section-pad">
+    <div class="wrap contact-grid">
+      <div class="contact-card contact-person">
+        <img class="contact-photo" src="assets/david-lynch.jpg" alt="David Lynch, Fitosauna distribution partner" width="128" height="128" loading="lazy">
+        <div>
+          <div class="contact-eyebrow">Your local contact</div>
+          <h3>David Lynch</h3>
+          <div class="contact-role geo-contact-role">Official distribution partner</div>
+          <div class="contact-loc geo-contact-loc" hidden></div>
+          <p>After you claim your offer, David will call you to answer your questions and talk you through your options.</p>
+        </div>
+      </div>
+      <div class="contact-card contact-hq">
+        <div class="contact-eyebrow">Headquarters</div>
+        <h3>Latvia</h3>
+        <p>Fitosauna is handcrafted in Europe since 2020, with our company headquarters in Latvia.</p>
+      </div>
     </div>
   </section>
 
@@ -1033,9 +1070,9 @@ function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').re
 // ---- Localisation: Netherlands / Ireland / EU default ----
 // Priority: ?geo=nl|ie|eu in the ad URL  >  visitor IP  >  EU wording.
 var GEO_TEXT = {
-  eu: { ship: 'EU shipping',                   shipTitle: 'EU Shipping',                   partner: 'official distribution partner',       badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
-  nl: { ship: 'shipping to the Netherlands',   shipTitle: 'Shipping to the Netherlands',   partner: 'official Dutch distribution partner',       badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
-  ie: { ship: 'shipping to Ireland',           shipTitle: 'Shipping to Ireland',           partner: 'official Irish distribution partner', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
+  eu: { ship: 'EU shipping',                   shipTitle: 'EU Shipping',                   partner: 'official distribution partner',       contactRole: 'Official distribution partner',                       contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
+  nl: { ship: 'shipping to the Netherlands',   shipTitle: 'Shipping to the Netherlands',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
+  ie: { ship: 'shipping to Ireland',           shipTitle: 'Shipping to Ireland',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
 };
 var GEO = 'eu';
 (function initGeo() {
@@ -1050,6 +1087,8 @@ function applyGeo() {
   document.querySelectorAll('.geo-ship').forEach(function (el) { el.textContent = t.ship; });
   document.querySelectorAll('.geo-pill').forEach(function (el) { el.textContent = 'Free ' + t.shipTitle; });
   document.querySelectorAll('.geo-partner').forEach(function (el) { el.textContent = t.partner; });
+  document.querySelectorAll('.geo-contact-role').forEach(function (el) { el.textContent = t.contactRole; });
+  document.querySelectorAll('.geo-contact-loc').forEach(function (el) { el.textContent = t.contactLoc; el.hidden = !t.contactLoc; });
   var img = document.getElementById('trust-shipping-img');
   if (img) { img.src = t.badge; img.alt = t.alt; }
 }
