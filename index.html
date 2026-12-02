@@ -71,6 +71,7 @@
   .cta-pill:hover { background: var(--accent-dark); color: var(--cream); }
   .call-btn { flex: none; width: 38px; height: 38px; border-radius: 9px; border: 1px solid rgba(252,246,236,0.3); background: rgba(252,246,236,0.08); color: #FCF6EC; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
   .call-btn[hidden], .geo-ie-only[hidden] { display: none !important; }
+  .t-card .meta img.t-flag { display: inline-block; width: 16px !important; height: 12px !important; max-width: 16px; min-height: 0; aspect-ratio: auto !important; object-fit: cover; vertical-align: -1px; margin: 0 4px 0 0; padding: 0; border-radius: 2px; }
   .pill-short { display: none; }
   @media (min-width: 375px) {
     body.geo-ie .mobile-only.header-right { gap: 8px; }
@@ -966,7 +967,7 @@
           <div class="contact-role geo-contact-role">Official distribution partner</div>
           <div class="contact-loc geo-contact-loc" hidden></div>
           <p>After you claim your offer, David will call you to answer your questions and talk you through your options.</p>
-          <a class="contact-phone" href="tel:+353899440170" onclick="window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+353 89 944 0170</a>
+          <a class="contact-phone geo-ie-only" hidden href="tel:+353899440170" onclick="window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+353 89 944 0170</a>
         </div>
       </div>
       <div class="contact-card contact-hq">
@@ -1112,6 +1113,7 @@ function applyGeo() {
   });
   document.querySelectorAll('.geo-partner').forEach(function (el) { el.textContent = t.partner; });
   document.body.classList.toggle('geo-ie', GEO === 'ie');
+  if (typeof renderTestimonials === 'function' && document.getElementById('reviews-scroll').children.length) renderTestimonials();
   document.querySelectorAll('.geo-ie-only').forEach(function (el) { el.hidden = (GEO !== 'ie'); });
   document.querySelectorAll('.geo-contact-role').forEach(function (el) { el.textContent = t.contactRole; });
   document.querySelectorAll('.geo-contact-loc').forEach(function (el) { el.textContent = t.contactLoc; el.hidden = !t.contactLoc; });
@@ -1657,6 +1659,11 @@ function cycleTier(pIndex, dir) {
 }
 
 // ---- Testimonials ----
+var COUNTRY_ISO = { 'Netherlands': 'nl', 'Ireland': 'ie', 'Latvia': 'lv' };
+function flagHtml(country) {
+  var iso = COUNTRY_ISO[country];
+  return iso ? '<img class="t-flag" src="https://flagcdn.com/24x18/' + iso + '.png" alt="" width="16" height="12"> ' : '';
+}
 function tCardHtml(t) {
   var photoHtml = t.photo ? (t.photoMobile ?
     '<img class="t-photo-d" src="' + t.photo + '" alt="' + esc(t.name) + '" loading="lazy"><img class="t-photo-m" src="' + t.photoMobile + '" alt="' + esc(t.name) + '" loading="lazy">' :
@@ -1665,13 +1672,23 @@ function tCardHtml(t) {
     '<div class="body"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
     '<div class="name-row"><span class="name">' + esc(t.name) + '</span><span class="verify">&#10003;</span></div>' +
     '<p class="quote">&ldquo;' + esc(t.quote) + '&rdquo;</p>' +
-    '<div class="meta"><span>' + esc(t.country) + '</span><span>' + esc(t.date) + '</span></div></div></div>';
+    '<div class="meta"><span>' + flagHtml(t.country) + esc(t.country) + '</span><span>' + esc(t.date) + '</span></div></div></div>';
 }
-var withPhoto = TESTIMONIALS.filter(function (t) { return t.photo; });
-var withoutPhoto = TESTIMONIALS.filter(function (t) { return !t.photo; });
-document.getElementById('testimonials-masonry').innerHTML = withPhoto.concat(withoutPhoto).map(tCardHtml).join('');
-document.getElementById('reviews-scroll').innerHTML = withPhoto.map(tCardHtml).join('');
-initDotCarousel('reviews-scroll', 'reviews-dots', withPhoto.length);
+// Reviews from the visitor's own country come first (Ireland page: Irish reviews, Netherlands page: Dutch reviews)
+var LOCAL_COUNTRY = { ie: 'Ireland', nl: 'Netherlands' };
+function localFirst(list) {
+  var local = LOCAL_COUNTRY[GEO];
+  if (!local) return list;
+  return list.filter(function (t) { return t.country === local; }).concat(list.filter(function (t) { return t.country !== local; }));
+}
+function renderTestimonials() {
+  var withPhoto = localFirst(TESTIMONIALS.filter(function (t) { return t.photo; }));
+  var withoutPhoto = localFirst(TESTIMONIALS.filter(function (t) { return !t.photo; }));
+  document.getElementById('testimonials-masonry').innerHTML = withPhoto.concat(withoutPhoto).map(tCardHtml).join('');
+  document.getElementById('reviews-scroll').innerHTML = withPhoto.map(tCardHtml).join('');
+  return withPhoto.length;
+}
+initDotCarousel('reviews-scroll', 'reviews-dots', renderTestimonials());
 
 // ---- FAQ ----
 var faqList = document.getElementById('faq-list');
