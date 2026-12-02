@@ -96,6 +96,10 @@
   .hero-sub { font-size: clamp(17px,1.6vw,19px); line-height: 1.55; color: rgba(252,246,236,0.85); max-width: 46ch; margin: 0 0 28px; }
   .hero-pills { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; max-width: 500px; margin-bottom: 36px; }
   .hero-pills span { display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 7px; padding: 9px 14px; background: rgba(252,246,236,0.1); border: 1px solid rgba(252,246,236,0.25); border-radius: 10px; font-size: 13px; font-weight: 600; color: #FCF6EC; }
+  .hero-pills em { font-style: normal; }
+  .pill-flag { flex: none; width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(252,246,236,.35); }
+  .pill-mini { display: none; }
+  @media (max-width: 780px) { .pill-full { display: none; } .pill-mini { display: inline; } }
   .hero-pills .wide { grid-column: 1 / -1; }
   .hero-stats { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
   .hero-stats .num { font-weight: 600; font-size: 20px; color: #FCF6EC; }
@@ -697,7 +701,7 @@
           <span class="desktop-copy">30-day Money-back Guarantee</span>
           <span class="mobile-copy">30-day Guarantee</span>
           <span>5-year Warranty</span>
-          <span class="geo-pill">Free EU Shipping</span>
+          <span class="geo-pill"><img class="pill-flag" src="https://flagcdn.com/24x18/eu.png" alt="" width="20" height="15"><em class="pill-full">Free EU Shipping</em><em class="pill-mini">Free EU Shipping</em></span>
           <span>Payment on Delivery</span>
           <span class="wide desktop-copy">1,000+ Customers in 30+ Countries</span>
           <span class="wide mobile-copy">1,000+ Customers, 30+ Countries</span>
@@ -707,7 +711,7 @@
         <div class="lead-form-card" id="lead-form">
   <div class="lead-form-body">
     <h2><span class="desktop-copy">Claim Your Personal Offer</span><span class="mobile-copy">Claim Your Personal Offer</span></h2>
-<p class="sub"><span class="desktop-copy">Get <strong>free <span class="geo-ship">EU shipping</span></strong> and a <strong>complimentary steam generator</strong> (worth &euro;150) with your purchase.</span><span class="mobile-copy">Fill the form to get <strong>free <span class="geo-ship">EU shipping</span></strong> + a <strong>complimentary steam generator</strong> (&euro;150 value).</span></p>    <form class="lead-form" onsubmit="submitLead(event, this)">
+<p class="sub"><span class="desktop-copy">Don&rsquo;t miss our <strong>biggest offer of the year</strong> and get <strong>free <span class="geo-ship">EU shipping</span></strong> plus a <strong>complimentary steam generator</strong> (worth &euro;150)!</span><span class="mobile-copy">Don&rsquo;t miss our <strong>biggest offer of the year</strong>: <strong>free <span class="geo-ship">EU shipping</span></strong> + a <strong>complimentary steam generator</strong> (&euro;150 value)!</span></p>    <form class="lead-form" onsubmit="submitLead(event, this)">
       <div>
         <label for="name-1">Name</label>
         <input type="text" id="name-1" name="name" placeholder="Your name">
@@ -900,7 +904,7 @@
         <div class="lead-form-card" id="lead-form-2">
   <div class="lead-form-body">
         <h3>Claim Your Personal Offer</h3>
-    <p class="sub">Get <strong>free <span class="geo-ship">EU shipping</span></strong> and a <strong>complimentary steam generator</strong> (worth &euro;150) with your purchase.</p>
+    <p class="sub">Don&rsquo;t miss our <strong>biggest offer of the year</strong> and get <strong>free <span class="geo-ship">EU shipping</span></strong> plus a <strong>complimentary steam generator</strong> (worth &euro;150)!</p>
     <form class="lead-form" onsubmit="submitLead(event, this)">
       <div><label for="name-2">Name</label><input type="text" id="name-2" name="name" placeholder="Your name"></div>
       <div><label for="phone-2">Phone Number</label><div class="phone-group">
@@ -1086,9 +1090,9 @@ function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').re
 // ---- Localisation: Netherlands / Ireland / EU default ----
 // Priority: ?geo=nl|ie|eu in the ad URL  >  visitor IP  >  EU wording.
 var GEO_TEXT = {
-  eu: { ship: 'EU shipping',                   shipTitle: 'EU Shipping',                   partner: 'official distribution partner',       contactRole: 'Official distribution partner',                       contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
-  nl: { ship: 'delivery anywhere in the Netherlands', shipTitle: 'Delivery Anywhere in the Netherlands',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
-  ie: { ship: 'delivery anywhere in Ireland',     shipTitle: 'Delivery Anywhere in Ireland',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
+  eu: { ship: 'EU shipping',                   pillFull: 'Free EU Shipping', pillMini: 'Free EU Shipping', flag: 'eu', partner: 'official distribution partner',       contactRole: 'Official distribution partner',                       contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
+  nl: { ship: 'delivery anywhere in the Netherlands', pillFull: 'Free Delivery in the Netherlands', pillMini: 'Free delivery', flag: 'nl',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
+  ie: { ship: 'delivery anywhere in Ireland',     pillFull: 'Free Delivery in Ireland', pillMini: 'Free delivery', flag: 'ie',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
 };
 var GEO = 'eu';
 (function initGeo() {
@@ -1101,7 +1105,11 @@ function geoText(key) { return GEO_TEXT[GEO][key]; }
 function applyGeo() {
   var t = GEO_TEXT[GEO];
   document.querySelectorAll('.geo-ship').forEach(function (el) { el.textContent = t.ship; });
-  document.querySelectorAll('.geo-pill').forEach(function (el) { el.textContent = 'Free ' + t.shipTitle; });
+  document.querySelectorAll('.geo-pill').forEach(function (el) {
+    el.querySelector('.pill-full').textContent = t.pillFull;
+    el.querySelector('.pill-mini').textContent = t.pillMini;
+    el.querySelector('.pill-flag').src = 'https://flagcdn.com/24x18/' + t.flag + '.png';
+  });
   document.querySelectorAll('.geo-partner').forEach(function (el) { el.textContent = t.partner; });
   document.body.classList.toggle('geo-ie', GEO === 'ie');
   document.querySelectorAll('.geo-ie-only').forEach(function (el) { el.hidden = (GEO !== 'ie'); });
