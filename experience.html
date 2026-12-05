@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fitosauna - Step inside the steam</title>
+<meta name="description" content="Turn the steam sauna in 3D, check it fits you and your doorway, then place it in your room in real size with your phone.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
+<!-- 3D + AR viewer (same version as fitosauna.com/3d) and a tiny QR generator for desktop-to-phone AR -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.2.0/dist/model-viewer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+:root {
+  --c-beige: #FCF6EC; --c-brown: #27221A; --c-brown-50: rgba(39,34,26,.5); --c-brown-20: rgba(39,34,26,.2);
+  --c-beige-20: rgba(252,246,236,.2); --c-gray: #F3EDE2; --c-orange: #D2942D;
+  --font-main: "Archivo", sans-serif; --font-label: "Archivo Narrow", sans-serif;
+  --h1: 500 clamp(52px,8.4vw,120px)/0.86 var(--font-main);
+  --h2: 500 clamp(36px,5vw,72px)/0.96 var(--font-main);
+  --h4: 500 24px/1.1 var(--font-main);
+  --body1: 500 16px/1.25 var(--font-main); --body2: 500 14px/1.25 var(--font-main);
+  --label1: 600 12px/1.2 var(--font-label);
+  --border: 1px solid var(--c-brown-20);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--c-beige); color: var(--c-brown); font: var(--body1); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, p { margin: 0; }
+h1 { font: var(--h1); letter-spacing: -.04em; }
+h2 { font: var(--h2); letter-spacing: -.02em; }
+h3 { font: var(--h4); letter-spacing: -.01em; }
+.label { font: var(--label1); letter-spacing: .04em; text-transform: uppercase; }
+.muted { color: var(--c-brown-50); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 3px; }
+
+/* header */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 64px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: var(--border); background: rgba(252,246,236,.6); }
+.top a.logo { color: var(--c-brown); display: block; }
+.top .meta { display: flex; gap: 24px; align-items: center; }
+
+/* buttons (brand: circle + text block, arrow rotates -45deg on hover) */
+.btn { display: inline-flex; align-items: stretch; height: 48px; border: 1px solid var(--c-brown); background: transparent; color: var(--c-brown); text-decoration: none; padding: 0; transition: background .25s, color .25s; }
+.btn .t { display: flex; align-items: center; padding: 8px 28px; font: var(--label1); letter-spacing: .04em; text-transform: uppercase; }
+.btn .c { width: 46px; border-left: 1px solid var(--c-brown); display: grid; place-items: center; }
+.btn svg { width: 16px; height: 16px; transition: transform .3s; }
+.btn:hover, .btn.fill { background: var(--c-brown); color: var(--c-beige); }
+.btn.fill:hover { background: var(--c-beige); color: var(--c-brown); }
+.btn.fill .c { border-color: var(--c-beige-20); }
+.btn:hover svg { transform: rotate(-45deg); }
+.btn.on-dark { border-color: var(--c-beige); color: var(--c-beige); } .btn.on-dark .c { border-color: var(--c-beige); }
+.btn.on-dark:hover { background: var(--c-beige); color: var(--c-brown); }
+.link { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 4px; }
+
+/* hero */
+.hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden; background: var(--c-gray); }
+.hero model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; background: transparent; z-index: 1; }
+#steam { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.hero .copy { position: relative; z-index: 3; align-self: end; padding: 120px 24px 24px; pointer-events: none; display: grid; gap: 24px; max-width: 1100px; }
+.hero .copy > * { pointer-events: auto; }
+.hero .copy p.lead { max-width: 440px; }
+.hero .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.strip { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4,1fr); border-top: var(--border); background: rgba(252,246,236,.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none; }
+.strip div { padding: 16px 24px; border-right: var(--border); }
+.strip div:last-child { border-right: 0; }
+.strip b { display: block; font: var(--h4); letter-spacing: -.01em; font-weight: 500; margin-bottom: 4px; }
+.loader { position: absolute; left: 24px; top: 88px; z-index: 4; display: flex; gap: 12px; align-items: center; transition: opacity .4s; }
+.loader i { display: block; width: 120px; height: 1px; background: var(--c-brown-20); position: relative; } .loader i b { position: absolute; inset: 0; background: var(--c-brown); transform-origin: left; transform: scaleX(0); }
+.loader.done { opacity: 0; pointer-events: none; }
+.hint { position: absolute; right: 24px; top: 88px; z-index: 4; text-align: right; }
+
+/* scroll story */
+.story { position: relative; height: 420vh; background: var(--c-beige); }
+.story .pin { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1fr 1fr; border-top: var(--border); }
+.story .words { position: relative; padding: 96px 24px 24px; border-right: var(--border); }
+.story .step { position: absolute; left: 24px; right: 24px; top: 50%; transform: translateY(-40%); opacity: 0; transition: opacity .5s, transform .5s; pointer-events: none; display: grid; gap: 24px; }
+.story .step.on { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
+.story .step p { max-width: 420px; }
+.story .big { font: 500 clamp(80px,12vw,180px)/.8 var(--font-main); letter-spacing: -.05em; }
+.story .progress { position: absolute; left: 24px; bottom: 24px; display: flex; gap: 8px; }
+.story .progress span { width: 40px; height: 1px; background: var(--c-brown-20); transition: background .3s; } .story .progress span.on { background: var(--c-brown); }
+.story .stage { position: relative; background: var(--c-gray); }
+.story model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+.hs { display: none; width: 28px; height: 28px; border-radius: 100px; border: 1px solid var(--c-brown); background: var(--c-beige); color: var(--c-brown); font: var(--label1); padding: 0; position: relative; transition: transform .2s, background .2s, color .2s; }
+.hs::after { content: "+"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; }
+.story model-viewer.ready .hs { display: block; }
+.hs:hover, .hs.open { background: var(--c-brown); color: var(--c-beige); transform: scale(1.15); }
+.hs .tip { position: absolute; left: 36px; top: 50%; transform: translateY(-50%); background: var(--c-beige); border: 1px solid var(--c-brown); color: var(--c-brown); padding: 10px 12px; width: 190px; font: var(--body2); text-align: left; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.hs .tip b { display: block; font: var(--label1); letter-spacing: .04em; text-transform: uppercase; color: var(--c-orange); margin-bottom: 4px; }
+.hs.open .tip, .hs:hover .tip { opacity: 1; }
+.hs.open::after { content: "\2212"; }
+
+/* fit check */
+.fit { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--border); }
+.fit > div { padding: 80px 24px; }
+.fit > div + div { border-left: var(--border); background: var(--c-gray); }
+.fit h2 { margin-bottom: 40px; max-width: 560px; font-size: clamp(36px,4.2vw,60px); }
+.field { display: grid; gap: 12px; padding: 24px 0; border-top: var(--border); }
+.field .row { display: flex; justify-content: space-between; align-items: baseline; }
+.field .val { font: var(--h4); letter-spacing: -.01em; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 1px; background: var(--c-brown); outline-offset: 12px; margin: 14px 0; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 100px; background: var(--c-brown); border: 4px solid var(--c-beige); box-shadow: 0 0 0 1px var(--c-brown); cursor: grab; }
+input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 100px; background: var(--c-brown); border: 4px solid var(--c-beige); box-shadow: 0 0 0 1px var(--c-brown); cursor: grab; }
+.verdict { min-height: 3.6em; }
+.scale { position: relative; height: 100%; min-height: 420px; display: flex; align-items: flex-end; justify-content: center; gap: 56px; border-bottom: 1px solid var(--c-brown); }
+.scale .fig { position: relative; width: 78px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; transition: height .35s cubic-bezier(.2,.8,.2,1); }
+.scale .fig::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--c-brown); }
+.scale .fig span { position: absolute; top: -26px; white-space: nowrap; }
+.scale .sauna { background: var(--c-brown); color: var(--c-beige); } .scale .sauna span { color: var(--c-brown); }
+.scale .sauna::before { border-color: var(--c-brown); }
+.scale .sauna.ok { background: var(--c-brown); } .scale .sauna.no { background: transparent; }
+.scale .fig i { position: absolute; bottom: 8px; font-style: normal; }
+.scale .sauna i { color: var(--c-beige); } .scale .sauna.no i { color: var(--c-brown); }
+.door { margin-top: 24px; display: grid; gap: 12px; }
+
+/* ritual */
+.ritual { background: var(--c-brown); color: var(--c-beige); padding: 96px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; position: relative; overflow: hidden; }
+.ritual h2 { margin-bottom: 24px; } .ritual .col { position: relative; z-index: 2; display: grid; gap: 32px; align-content: start; }
+.ritual .field { border-color: var(--c-beige-20); } .ritual input[type=range] { background: var(--c-beige); }
+.ritual input[type=range]::-webkit-slider-thumb { background: var(--c-beige); border-color: var(--c-brown); box-shadow: 0 0 0 1px var(--c-beige); }
+.ritual input[type=range]::-moz-range-thumb { background: var(--c-beige); border-color: var(--c-brown); box-shadow: 0 0 0 1px var(--c-beige); }
+.ritual .muted { color: rgba(252,246,236,.5); }
+.breath { position: relative; z-index: 2; display: grid; place-items: center; min-height: 420px; }
+.breath .ring { position: relative; width: min(60vw,380px); aspect-ratio: 1; display: grid; place-items: center; }
+.breath .orb { position: absolute; inset: 0; border-radius: 100px; border: 1px solid var(--c-beige); transform: scale(.45); background: rgba(252,246,236,.06); }
+.breath .orb.run { animation: breathe 10s ease-in-out infinite; }
+.breath .orb.o2 { transform: scale(.3); background: rgba(252,246,236,.1); } .breath .orb.o2.run { animation: breathe 10s ease-in-out infinite .35s; }
+@keyframes breathe { 0%,100% { transform: scale(.45); } 40% { transform: scale(1); } }
+.breath .o2.run { animation-name: breathe2; } @keyframes breathe2 { 0%,100% { transform: scale(.3); } 40% { transform: scale(.78); } }
+.breath .say { position: relative; text-align: center; display: grid; gap: 8px; }
+.breath .say b { font: 500 clamp(48px,7vw,88px)/.9 var(--font-main); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.ritual .ctrl { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+#ritualSteam { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* AR */
+.ar { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--border); background: var(--c-beige); }
+.ar > div { padding: 96px 24px; display: grid; gap: 32px; align-content: center; }
+.ar > div + div { background: var(--c-gray); border-left: var(--border); justify-items: start; }
+.ar p { max-width: 440px; }
+.qr { background: var(--c-beige); border: var(--border); padding: 16px; display: none; gap: 12px; }
+.qr svg, .qr img { width: 160px; height: 160px; display: block; }
+body.desktop .qr { display: grid; } body.desktop .only-touch { display: none; } body:not(.desktop) .only-desktop { display: none; }
+.ar .hold { font: 500 clamp(36px,4vw,56px)/1 var(--font-main); letter-spacing: -.02em; }
+
+footer { border-top: var(--border); padding: 24px; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; }
+footer a { color: var(--c-brown); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); } .reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .top .meta .hide-s { display: none; }
+  .strip { grid-template-columns: 1fr 1fr; } .strip div:nth-child(2) { border-right: 0; } .strip div:nth-child(-n+2) { border-bottom: var(--border); }
+  .hero .copy { padding-top: 140px; }
+  .hint { display: none; }
+  .story { height: 480vh; }
+  .story .pin { grid-template-columns: 1fr; grid-template-rows: 46% 54%; }
+  .story .stage { order: -1; } .story .words { border-right: 0; border-top: var(--border); padding-top: 24px; }
+  .story .step { top: 40%; }
+  .story .progress { bottom: 16px; }
+  .fit, .ritual, .ar { grid-template-columns: 1fr; }
+  .fit > div + div, .ar > div + div { border-left: 0; border-top: var(--border); }
+  .fit > div, .ar > div { padding: 56px 24px; } .ritual { padding: 56px 24px; }
+  .scale { min-height: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; }
+  .breath .orb.run { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="https://fitosauna.com/" aria-label="Fitosauna">
+    <svg style="height:16px;width:auto;display:block" viewBox="0 0 357 47" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M 356.75 46.019531 L 349.058594 46.019531 L 334.800781 11.945312 L 320.710938 46.019531 L 318.335938 46.019531 L 337.265625 0.304688 Z M 308.675781 34.3125 L 308.675781 0.636719 L 310.875 0.636719 L 310.875 46.34375 L 279.230469 12.3125 L 279.230469 46.019531 L 277.03125 46.019531 L 277.03125 0.316406 Z M 240.121094 0.636719 L 240.121094 32.359375 C 240.121094 34.777344 240.957031 36.90625 242.550781 38.496094 C 244.519531 40.457031 247.484375 41.511719 250.816406 41.480469 C 253.4375 41.476562 256.101562 40.789062 258.117188 39.300781 C 260.152344 37.800781 261.511719 35.5 261.511719 32.359375 L 261.511719 0.636719 L 263.71875 0.636719 L 263.71875 32.84375 C 263.71875 37.0625 262.210938 40.5 259.5625 42.890625 C 256.90625 45.28125 253.066406 46.65625 248.347656 46.65625 C 243.792969 46.65625 239.996094 45.253906 237.324219 42.84375 C 234.742188 40.511719 233.183594 37.207031 233.023438 33.234375 L 233.011719 32.847656 L 233.011719 0.636719 Z M 225.796875 46.019531 L 218.105469 46.019531 L 203.847656 11.945312 L 189.757812 46.019531 L 187.382812 46.019531 L 206.308594 0.304688 Z M 145.761719 9.371094 C 146.675781 4.804688 151.929688 0 161.910156 0 C 167.664062 0 172.296875 1.25 176.960938 4.058594 L 177.152344 4.171875 L 176.078125 6.011719 L 175.882812 5.898438 L 175.601562 5.730469 C 172.621094 4.011719 167.960938 2.042969 162.226562 2.042969 C 161.285156 2.042969 159.234375 2.128906 157.210938 2.78125 C 155.191406 3.433594 153.113281 4.675781 152.261719 7.046875 C 151.671875 8.65625 151.941406 10.277344 152.910156 11.699219 C 153.867188 13.109375 155.507812 14.3125 157.660156 15.167969 L 157.664062 15.167969 L 169.425781 19.652344 C 176.148438 22.210938 178.863281 25.976562 179.964844 28.636719 C 181.140625 31.472656 181.09375 34.585938 179.835938 37.40625 L 179.835938 37.410156 L 179.832031 37.414062 C 177.976562 41.828125 172.535156 46.65625 162.753906 46.65625 C 155.777344 46.65625 148.976562 43.507812 145.417969 38.6875 L 145.289062 38.515625 L 146.933594 37.132812 L 147.078125 37.3125 L 147.253906 37.523438 C 150.972656 41.925781 156.609375 44.433594 162.753906 44.433594 C 169.125 44.433594 172.703125 41.320312 173.886719 38.292969 C 174.648438 36.355469 174.597656 34.21875 173.75 32.285156 C 172.605469 29.671875 170.1875 27.628906 166.828125 26.328125 L 166.824219 26.328125 L 154.789062 21.8125 C 150.816406 20.253906 148.378906 18.121094 147.023438 15.902344 C 145.667969 13.683594 145.382812 11.355469 145.761719 9.371094 Z M 98.679688 6.855469 C 107.710938 -2.199219 122.40625 -2.148438 131.507812 6.972656 C 140.605469 16.097656 140.652344 30.832031 131.625 39.886719 C 122.59375 48.941406 107.894531 48.894531 98.796875 39.769531 C 89.699219 30.648438 89.648438 15.910156 98.679688 6.855469 Z M 100.355469 8.539062 C 97.199219 11.707031 96.027344 16.226562 96.648438 20.9375 C 97.269531 25.648438 99.675781 30.574219 103.707031 34.617188 C 107.734375 38.65625 112.648438 41.070312 117.347656 41.691406 C 122.046875 42.3125 126.554688 41.140625 129.714844 37.972656 C 132.871094 34.808594 134.042969 30.285156 133.421875 25.574219 C 132.804688 20.863281 130.394531 15.9375 126.363281 11.894531 C 122.335938 7.855469 117.421875 5.441406 112.722656 4.820312 C 108.023438 4.199219 103.515625 5.371094 100.355469 8.539062 Z M 104.09375 12.285156 C 106.289062 10.082031 109.851562 10.082031 112.046875 12.285156 C 114.246094 14.488281 114.246094 18.058594 112.046875 20.261719 C 109.851562 22.464844 106.289062 22.460938 104.09375 20.261719 C 101.898438 18.058594 101.898438 14.488281 104.09375 12.285156 Z M 89.40625 0.636719 L 89.40625 2.808594 L 75.589844 2.808594 L 75.589844 46.019531 L 68.554688 46.019531 L 68.554688 2.808594 L 54.738281 2.808594 L 54.738281 0.636719 Z M 45.1875 0.636719 L 45.1875 46.019531 L 38.1875 46.019531 L 38.1875 0.636719 Z M 29.902344 0.636719 L 29.902344 2.808594 L 7.035156 2.808594 L 7.035156 19.472656 L 27.023438 19.472656 L 27.023438 21.679688 L 7.035156 21.679688 L 7.035156 46.019531 L 0 46.019531 L 0 0.636719 Z"/></svg>
+  </a>
+  <div class="meta">
+    <span class="label muted hide-s">Handcrafted in Alūksne, Latvia</span>
+    <a class="label" href="#room" style="color:inherit">See it in your room</a>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <div class="loader" id="loader"><span class="label">Loading 3D</span><i><b id="loaderBar"></b></i></div>
+  <div class="hint label muted"><span class="only-desktop">Drag to turn it · scroll to zoom</span><span class="only-touch">Swipe to turn it · pinch to zoom</span></div>
+
+  <model-viewer id="hero3d" alt="Fitosauna steam sauna in 3D, door open"
+    camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="14deg" interaction-prompt="none"
+    touch-action="pan-y" shadow-intensity="1" shadow-softness=".9" exposure="1.05" environment-image="neutral"
+    camera-orbit="25deg 78deg 115%" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 95deg auto"
+    ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" reveal="auto" loading="eager">
+  </model-viewer>
+  <canvas id="steam" aria-hidden="true"></canvas>
+
+  <div class="copy">
+    <p class="label muted">Steam sauna · less than 1 m²</p>
+    <h1>Step inside<br>the steam.</h1>
+    <p class="lead">Authentic steam that breathes with you. Turn it, open it up, check it fits you, then place it in your room in real size.</p>
+    <div class="row">
+      <a class="btn fill" href="#room" data-ar-trigger>
+        <span class="t">See it in your room</span>
+        <span class="c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
+      </a>
+      <span class="label muted">Move your mouse through the steam</span>
+    </div>
+  </div>
+  <div class="strip">
+    <div><b>About 15 min</b><span class="body2 muted">warm-up, standard socket</span></div>
+    <div><b>30 days</b><span class="body2 muted">money-back, return shipping covered</span></div>
+    <div><b>5 years</b><span class="body2 muted">warranty</span></div>
+    <div><b>1,000+</b><span class="body2 muted">customers in 30+ countries</span></div>
+  </div>
+</section>
+
+<!-- 2. SCROLL STORY -->
+<section class="story" id="story" aria-label="Look closer">
+  <div class="pin">
+    <div class="words">
+      <div class="step on" data-step="0">
+        <span class="label muted">01 · Footprint</span>
+        <div class="big">&lt;1 m²</div>
+        <p>Fits a corner of a bedroom, a bathroom or a hallway. No plumbing, no ventilation, a standard socket.</p>
+      </div>
+      <div class="step" data-step="1">
+        <span class="label muted">02 · Inside</span>
+        <h2>Built to sit in.</h2>
+        <p>Tap the plus signs on the model. Four-level adjustable seat, armrests and footrest, built-in essential oil container, stainless steel fittings.</p>
+      </div>
+      <div class="step" data-step="2">
+        <span class="label muted">03 · Material</span>
+        <h2>Thermo aspen, 30 mm.</h2>
+        <p>A-grade, knot-free, FSC-certified wood, finished with heated linseed oil and beeswax. Handcrafted in Alūksne, Latvia.</p>
+      </div>
+      <div class="step" data-step="3">
+        <span class="label muted">04 · Steam</span>
+        <h2>Close to 100% humidity.</h2>
+        <p>A 4 L, 2 kW steam generator and 2 litres of water per session. Most owners run it at 1 kW, less power than a typical kettle.</p>
+      </div>
+      <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="stage">
+      <model-viewer id="story3d" alt="Fitosauna steam sauna, guided close-up"
+        interaction-prompt="none" disable-zoom shadow-intensity="1" shadow-softness=".9" exposure="1.05" environment-image="neutral"
+        camera-orbit="25deg 78deg 135%" min-camera-orbit="auto 5deg auto" reveal="auto" loading="lazy" touch-action="pan-y">
+        <!-- hotspot positions are in metres, model origin. Open this page with ?edit and click the model to read exact values. -->
+        <button class="hs" slot="hotspot-seat" data-position="0 0.46 0.08" data-normal="0 1 0" aria-label="Seat"><span class="tip"><b>Seat</b>4 levels, with armrests and footrest.</span></button>
+        <button class="hs" slot="hotspot-oil" data-position="0.22 0.95 0.1" data-normal="0 0 1" aria-label="Essential oil container"><span class="tip"><b>Aromatherapy</b>Built-in essential oil container.</span></button>
+        <button class="hs" slot="hotspot-wall" data-position="0.39 0.8 0" data-normal="1 0 0" aria-label="Wall"><span class="tip"><b>30 mm walls</b>Thermo aspen, FSC-certified.</span></button>
+        <button class="hs" slot="hotspot-gen" data-position="0 0.2 -0.39" data-normal="0 0 -1" aria-label="Steam generator"><span class="tip"><b>Steam generator</b>4 L, 2 kW. Stainless steel fittings.</span></button>
+      </model-viewer>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FIT CHECK -->
+<section class="fit" id="fit">
+  <div>
+    <p class="label muted reveal">Will it fit?</p>
+    <h2 class="reveal">Does it fit you and your doorway?</h2>
+
+    <div class="field reveal">
+      <div class="row"><label class="label" for="h">Your height</label><span class="val"><span id="hv">175</span> cm</span></div>
+      <input type="range" id="h" min="140" max="225" value="175">
+      <p class="verdict" id="hverdict" aria-live="polite"></p>
+    </div>
+    <div class="field reveal">
+      <div class="row"><label class="label" for="d">Narrowest doorway</label><span class="val"><span id="dv">80</span> cm</span></div>
+      <input type="range" id="d" min="55" max="110" value="80">
+      <p class="verdict" id="dverdict" aria-live="polite"></p>
+    </div>
+  </div>
+  <div>
+    <div class="scale" id="scale" aria-hidden="true">
+      <div class="fig you" id="figYou" style="height:175px"><span class="label">You</span><i class="label" id="figYouL">175</i></div>
+      <div class="fig sauna ok" id="figRound" style="height:130px"><span class="label">Round</span><i class="label">130</i></div>
+    </div>
+    <p class="label muted" style="margin-top:16px">Round 130×78×78 cm, for height up to 182 cm. Oval 130×100×78 cm, up to 215 cm, with backrest.</p>
+  </div>
+</section>
+
+<!-- 4. RITUAL -->
+<section class="ritual" id="ritual">
+  <canvas id="ritualSteam" aria-hidden="true"></canvas>
+  <div class="col">
+    <p class="label muted">The ritual</p>
+    <h2>20 minutes.<br>Full reset in under 40.</h2>
+    <div class="field">
+      <div class="row"><label class="label" for="temp">Temperature</label><span class="val"><span id="tv">42</span>°C</span></div>
+      <input type="range" id="temp" min="40" max="70" value="42">
+      <p id="tnote" class="muted" aria-live="polite"></p>
+    </div>
+    <div class="ctrl">
+      <button class="btn on-dark" id="breathBtn" type="button" aria-pressed="false">
+        <span class="t" id="breathBtnT">Try one minute</span>
+        <span class="c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
+      </button>
+      <span class="label muted">Breathe with the circle</span>
+    </div>
+  </div>
+  <div class="breath" aria-live="polite">
+    <div class="ring">
+      <div class="orb" id="orb1"></div><div class="orb o2" id="orb2"></div>
+      <div class="say"><b id="clock">1:00</b><span class="label muted" id="cue">Ready when you are</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. AR -->
+<section class="ar" id="room">
+  <div>
+    <p class="label muted">In your room</p>
+    <h2>Hold it up to<br>your own wall.</h2>
+    <p class="only-touch">Point your phone at the floor, place the steam sauna in real size and walk around it. Works on iPhone and Android, no app to install.</p>
+    <p class="only-desktop">Scan the code with your phone, place the steam sauna in real size and walk around it. Works on iPhone and Android, no app to install.</p>
+    <p class="label muted">Doorway under 79 cm? It disassembles into panels.</p>
+  </div>
+  <div>
+    <button class="btn fill" id="arBtn" type="button">
+      <span class="t">See it in your room</span>
+      <span class="c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></span>
+    </button>
+    <div class="qr" id="qr"><div id="qrImg"></div><span class="label muted">Scan with your phone camera</span></div>
+    <p class="body2 muted" id="arNote"></p>
+  </div>
+</section>
+
+<footer>
+  <span class="label muted">Fitosauna · Since 2020 · Viewings at Vietalvas iela 1, Riga, by appointment or by video call</span>
+  <span class="label"><a href="https://fitosauna.com/">fitosauna.com</a></span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  var ua = navigator.userAgent;
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var isMobile = isIOS || isAndroid;
+  document.body.classList.toggle('desktop', !isMobile);
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- models ----------
+     Same files as fitosauna.com/3d. For the in-page viewer on another domain they need CORS;
+     put a copy at assets/sauna-web.glb to be safe (tried first). */
+  var UP = 'https://fitosauna.com/wp-content/uploads/2026/05/';
+  var MODELS = {
+    local: 'assets/sauna-web.glb',
+    web: UP + 'Sauna-21_12-Medium-texture-max-compressed-open-Android-1-web-2048.glb',
+    ios: UP + 'Sauna-opt-compressed-3.usdz',
+    android: UP + 'Sauna-21_12-Medium-texture-max-compressed-Android.glb'
+  };
+  var hero = $('hero3d'), story = $('story3d');
+  function load(el, withAR) {
+    el.src = MODELS.local;
+    var tried = false;
+    el.addEventListener('load', function () { el.classList.add('ready'); });
+    el.addEventListener('error', function () { if (!tried) { tried = true; el.src = MODELS.web; } });
+    if (withAR) { el.setAttribute('ios-src', MODELS.ios); }
+  }
+  load(hero, true);
+  // story viewer shares the file; load when it nears the viewport
+  var storyLoaded = false;
+  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting && !storyLoaded) { storyLoaded = true; load(story, false); o.disconnect(); } }, { rootMargin: '600px' }).observe($('story'));
+  hero.addEventListener('progress', function (e) { $('loaderBar').style.transform = 'scaleX(' + e.detail.totalProgress + ')'; if (e.detail.totalProgress >= 1) $('loader').classList.add('done'); });
+  hero.addEventListener('load', function () { $('loader').classList.add('done'); });
+
+  /* ---------- steam particles (hero + ritual) ---------- */
+  function Steam(canvas, opts) {
+    var ctx = canvas.getContext('2d'), W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+    var P = [], mx = -1e4, my = -1e4, pvx = 0, pvy = 0, last = performance.now(), visible = true, rgb = opts.rgb, boost = 1;
+    function size() { var r = canvas.getBoundingClientRect(); W = r.width; H = r.height; canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    var N = isMobile ? opts.n * .6 : opts.n;
+    function spawn(p, initial) {
+      p.x = W * (opts.x0 + Math.random() * (opts.x1 - opts.x0)); p.y = initial ? Math.random() * H : H + 40;
+      p.r = 40 + Math.random() * 90; p.vy = -(.15 + Math.random() * .45); p.vx = (Math.random() - .5) * .2; p.a = .02 + Math.random() * .05; p.ph = Math.random() * 6.28; return p;
+    }
+    for (var i = 0; i < N; i++) P.push(spawn({}, true));
+    var host = opts.host || canvas.parentNode;
+    host.addEventListener('pointermove', function (e) { var r = canvas.getBoundingClientRect(); var x = e.clientX - r.left, y = e.clientY - r.top; pvx = x - mx; pvy = y - my; if (mx < -1e3) { pvx = 0; pvy = 0; } mx = x; my = y; });
+    host.addEventListener('pointerleave', function () { mx = my = -1e4; });
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0 }).observe(canvas);
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!visible || reduce) { if (reduce && visible) draw(0); return; }
+      var dt = Math.min((t - last) / 16.7, 3); last = t; draw(dt, t);
+    }
+    function draw(dt, t) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i];
+        var dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy, R = 160;
+        if (d2 < R * R) { var d = Math.sqrt(d2) || 1, f = (1 - d / R); p.vx += (dx / d) * f * .9 + pvx * .02 * f; p.vy += (dy / d) * f * .9 + pvy * .02 * f; }
+        p.vx *= .965; p.vy += (-(.2 + (i % 5) * .08) * boost - p.vy) * .02;
+        p.x += (p.vx + Math.sin((t || 0) / 1800 + p.ph) * .12) * dt; p.y += p.vy * dt; p.r += .06 * dt;
+        if (p.y < -p.r || p.x < -p.r * 2 || p.x > W + p.r * 2) spawn(p, false);
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (p.a * Math.min(1, boost)) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+    return { setBoost: function (b) { boost = b; } };
+  }
+  Steam($('steam'), { n: 46, rgb: '255,255,255', x0: .15, x1: .85, host: document.querySelector('.hero') });
+  var rs = Steam($('ritualSteam'), { n: 38, rgb: '252,246,236', x0: 0, x1: 1, host: $('ritual') });
+
+  /* ---------- scroll story: camera follows scroll ---------- */
+  var storyEl = $('story'), steps = [].slice.call(document.querySelectorAll('.step')), dots = [].slice.call(document.querySelectorAll('.progress span'));
+  // camera per step: [theta deg, phi deg, radius %]
+  var CAM = [[25, 78, 135], [-18, 62, 62], [78, 82, 70], [200, 70, 115]];
+  var cur = CAM[0].slice(), target = CAM[0].slice(), activeStep = 0;
+  function onScroll() {
+    var r = storyEl.getBoundingClientRect(), total = storyEl.offsetHeight - innerHeight;
+    var p = Math.max(0, Math.min(1, -r.top / total)), f = p * (CAM.length - 1), i = Math.min(CAM.length - 2, Math.floor(f)), k = f - i;
+    var e = k * k * (3 - 2 * k);
+    for (var j = 0; j < 3; j++) target[j] = CAM[i][j] + (CAM[i + 1][j] - CAM[i][j]) * e;
+    var s = Math.round(f); if (s !== activeStep) { activeStep = s; steps.forEach(function (el, n) { el.classList.toggle('on', n === s); }); dots.forEach(function (el, n) { el.classList.toggle('on', n <= s); }); closeHS(); }
+  }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  (function tick() {
+    requestAnimationFrame(tick);
+    if (!storyLoaded || !story.loaded) return;
+    var l = reduce ? 1 : .08, moved = false;
+    for (var j = 0; j < 3; j++) { var d = target[j] - cur[j]; if (Math.abs(d) > .01) { cur[j] += d * l; moved = true; } }
+    if (moved) story.cameraOrbit = cur[0].toFixed(2) + 'deg ' + cur[1].toFixed(2) + 'deg ' + cur[2].toFixed(2) + '%';
+  })();
+
+  // hotspots: tap to open, and auto-open the relevant one on step 1
+  var hs = [].slice.call(document.querySelectorAll('.hs'));
+  function closeHS() { hs.forEach(function (h) { h.classList.remove('open'); }); }
+  hs.forEach(function (h) { h.addEventListener('click', function () { var o = h.classList.contains('open'); closeHS(); if (!o) h.classList.add('open'); }); });
+
+  // ?edit : click the model to read the exact hotspot position
+  if (/[?&]edit/.test(location.search)) {
+    var out = document.createElement('div'); out.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99;background:#27221A;color:#FCF6EC;padding:8px 12px;font:12px monospace'; out.textContent = 'edit mode: click the model';
+    document.body.appendChild(out);
+    [hero, story].forEach(function (v) { v.addEventListener('click', function (e) { var r = v.positionAndNormalFromPoint(e.clientX, e.clientY); if (r) out.textContent = 'data-position="' + [r.position.x, r.position.y, r.position.z].map(function (n) { return n.toFixed(3); }).join(' ') + '" data-normal="' + [r.normal.x, r.normal.y, r.normal.z].map(function (n) { return n.toFixed(2); }).join(' ') + '"'; }); });
+  }
+
+  /* ---------- fit check ---------- */
+  var h = $('h'), d = $('d');
+  function fit() {
+    var hv = +h.value, dv = +d.value;
+    $('hv').textContent = hv; $('dv').textContent = dv;
+    var you = $('figYou'), room = $('scale').clientHeight - 36, max = 225, sc = room / max;
+    you.style.height = Math.round(hv * sc) + 'px'; $('figYouL').textContent = hv;
+    $('figRound').style.height = Math.round(130 * sc) + 'px';
+    var v;
+    if (hv <= 182) v = 'Fitosauna Round suits you. It is made for height up to 182 cm.';
+    else if (hv <= 215) v = 'Fitosauna Oval is your fit. 130×100×78 cm, up to 215 cm tall, with a backrest.';
+    else v = 'Taller than 215 cm? Write to us and we will find the right setup.';
+    $('hverdict').textContent = v;
+    $('figRound').classList.toggle('no', hv > 182); $('figRound').classList.toggle('ok', hv <= 182);
+    $('dverdict').textContent = dv < 79 ? 'Under 79 cm: no problem. It disassembles into panels and goes together inside the room.' : 'Over 79 cm: it can go through as it is.';
+  }
+  h.addEventListener('input', fit); d.addEventListener('input', fit); addEventListener('resize', fit); fit();
+
+  /* ---------- ritual ---------- */
+  var temp = $('temp');
+  function tempNote() {
+    var t = +temp.value; $('tv').textContent = t;
+    $('tnote').textContent = t <= 45 ? 'Most find 40-45°C comfortable.' : t <= 60 ? 'Warmer. Many settle back to 40-45°C once warmed up.' : 'Up to 70°C is possible. Listen to how you feel.';
+    rs.setBoost(.8 + (t - 40) / 30 * 1.6);
+  }
+  temp.addEventListener('input', tempNote); tempNote();
+  var running = false, timer = null, endAt = 0, btn = $('breathBtn'), orbs = [$('orb1'), $('orb2')];
+  function fmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function stop(done) {
+    running = false; clearInterval(timer); orbs.forEach(function (o) { o.classList.remove('run'); });
+    $('breathBtnT').textContent = 'Try one minute'; btn.setAttribute('aria-pressed', 'false');
+    $('cue').textContent = done ? 'That is the idea. Twenty of these.' : 'Ready when you are'; $('clock').textContent = '1:00';
+  }
+  btn.addEventListener('click', function () {
+    if (running) return stop(false);
+    running = true; btn.setAttribute('aria-pressed', 'true'); $('breathBtnT').textContent = 'Stop';
+    orbs.forEach(function (o) { o.classList.add('run'); });
+    var t0 = performance.now(); endAt = t0 + 60000;
+    timer = setInterval(function () {
+      var now = performance.now(), left = (endAt - now) / 1000; $('clock').textContent = fmt(left);
+      var ph = ((now - t0) % 10000) / 10000; $('cue').textContent = ph < .4 ? 'Breathe in' : 'Breathe out slowly';
+      if (left <= 0) stop(true);
+    }, 100);
+  });
+
+  /* ---------- AR ---------- */
+  var arBtn = $('arBtn');
+  function startAR() {
+    if (hero.canActivateAR) { hero.activateAR(); return true; }
+    return false;
+  }
+  hero.addEventListener('load', function () {
+    if (!isMobile) $('arNote').textContent = 'On a computer? Scan the code with your phone.';
+  });
+  arBtn.addEventListener('click', function () {
+    if (isMobile) { if (!startAR()) $('arNote').textContent = 'Your phone could not open AR from this browser. Try Safari on iPhone or Chrome on Android.'; }
+    else { $('qr').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); $('qr').style.outline = '1px solid #27221A'; setTimeout(function () { $('qr').style.outline = ''; }, 1200); }
+  });
+  document.querySelectorAll('[data-ar-trigger]').forEach(function (a) { a.addEventListener('click', function () { if (isMobile && hero.canActivateAR) { startAR(); } }); });
+  // QR points at this very page with #room so the phone opens straight on the AR button
+  try {
+    var qr = qrcode(0, 'M'); qr.addData(location.href.split('#')[0] + '#room'); qr.make();
+    $('qrImg').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  } catch (e) { $('qr').style.display = 'none'; }
+
+  /* ---------- reveal on scroll ---------- */
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+})();
+</script>
+</body>
+</html>
