@@ -173,8 +173,6 @@
   .form-note .reserve { display: block; margin-top: 5px; font-weight: 600; text-wrap: balance; }
   .form-consent { margin-top: 8px; font-size: 12px; line-height: 1.4; color: rgba(39,34,26,0.55); text-align: center; }
   .form-consent a { color: inherit; text-decoration: underline; }
-  form.lead-form label.form-optin { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 12.5px; font-weight: 500; color: rgba(39,34,26,0.7); }
-  form.lead-form label.form-optin input { width: 16px; height: 16px; padding: 0; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
   .lead-success p strong { color: var(--ink); }
   .doubts { display: flex; flex-direction: column; gap: 14px; }
   .doubts .trust-card { padding: 22px 24px; }
@@ -819,8 +817,7 @@
       <div class="error"></div>
       <button type="submit" class="submit-btn">Get a consultation</button>
       <div class="form-note">No payment now. No obligation.<span class="reserve">Free delivery and steam generator reserved for <span class="days-hl">10 days</span>.</span></div>
-      <div class="form-consent">By sending this form you agree that Fitosauna or its distribution partner may contact you about this enquiry by phone, WhatsApp and email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
-      <label class="form-optin"><input type="checkbox" id="optin-1" name="email-optin"> <span>Also email me tips and offers from Fitosauna. Optional.</span></label>
+      <div class="form-consent">By sending this form you agree that Fitosauna or its distribution partner may contact you about this enquiry by phone/WhatsApp/email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
     </form>
   </div>
   <div class="lead-success">
@@ -1025,8 +1022,7 @@
       <div class="error"></div>
       <button type="submit" class="submit-btn">Get a consultation</button>
       <div class="form-note">No payment now. No obligation.<span class="reserve">Free delivery and steam generator reserved for <span class="days-hl">10 days</span>.</span></div>
-      <div class="form-consent">By sending this form you agree that Fitosauna or its distribution partner may contact you about this enquiry by phone, WhatsApp and email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
-      <label class="form-optin"><input type="checkbox" id="optin-2" name="email-optin"> <span>Also email me tips and offers from Fitosauna. Optional.</span></label>
+      <div class="form-consent">By sending this form you agree that Fitosauna or its distribution partner may contact you about this enquiry by phone/WhatsApp/email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
     </form>
     <div class="lead-perk">30-day money-back guarantee &middot; 5-year warranty &middot; 1,000+ customers in 30+ countries</div>
   </div>
@@ -1402,8 +1398,6 @@ function submitLead(e, form) {
   var utms = readUtms();
   var leadId = newLeadId();
   var formPos = card.id === 'lead-form-2' ? 'bottom' : 'hero';
-  var optinEl = form.querySelector('[name=email-optin]');
-  var emailOptin = !!(optinEl && optinEl.checked);
   var lp = {
     time_s: Math.round(ENG.activeMs / 1000),
     scroll_pct: ENG.maxScroll,
@@ -1440,7 +1434,6 @@ function submitLead(e, form) {
       utm_content: utms.utm_content || '',
       lp_country: GEO,
       lp_form: formPos,
-      email_optin: emailOptin,
       offer_valid_until: untilIso
     });
   }
@@ -1457,7 +1450,6 @@ function submitLead(e, form) {
     'Lead UTM content': utms.utm_content || '',
     'Lead LP country': GEO,
     'Lead form position': formPos,
-    'Email opt-in': emailOptin,
     'Offer valid until': untilIso
   }]);
   try { localStorage.setItem('fs_lead', JSON.stringify({ id: leadId, email: email, ts: Date.now() })); } catch (err) {}
