@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fitosauna - Your Private Home Sauna</title>
+<meta name="description" content="A compact steam sauna for your home, handcrafted in Latvia. You sit inside with your head out, in warm steam at 40-45&deg;C. It fits in less than 1 m&sup2; and plugs into a standard socket.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fitosauna">
+<meta property="og:title" content="Your private home sauna | Fitosauna">
+<meta property="og:description" content="A compact steam sauna for your home, handcrafted in Latvia. You sit inside with your head out, in warm steam at 40-45&deg;C. It fits in less than 1 m&sup2; and plugs into a standard socket.">
+<meta property="og:url" content="https://special-offer.fitosauna.com/">
+<meta property="og:image" content="https://special-offer.fitosauna.com/assets/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A man relaxing at home in a Fitosauna steam sauna, with his head out">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P8QW4LPF');</script>
@@ -148,6 +159,62 @@
   .lead-success p { font-size: 15.5px; line-height: 1.55; color: rgba(39,34,26,0.6); max-width: 36ch; margin: 0 auto; }
   .lead-form-card.submitted .lead-form-body { display: none; }
   .lead-form-card.submitted .lead-success { display: block; }
+
+
+  /* CONSULTATION FORM */
+  .lead-form-card .terms { font-size: 14.5px; line-height: 1.45; color: var(--ink); margin: 0 0 20px; padding: 12px 14px 12px 16px; background: rgb(251,241,223); border-left: 3px solid rgb(210,148,45); border-radius: 10px; font-weight: 500; }
+  .lead-form-card .terms .price { display: block; font-size: 17px; font-weight: 700; color: var(--accent); margin-bottom: 4px; text-wrap: balance; }
+  .form-person { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+  .form-person img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--surface); box-shadow: 0 0 0 1px rgba(39,34,26,0.15); }
+  .lead-form-card .form-person h2, .lead-form-card .form-person h3 { font-size: 24px; line-height: 1.15; margin: 0 0 5px; }
+  .form-person p { font-size: 14px; line-height: 1.4; color: rgba(39,34,26,0.7); }
+  .form-person p strong { color: var(--ink); font-weight: 600; }
+  .form-note { margin-top: 14px; text-align: center; font-size: 13px; font-weight: 700; color: var(--accent-dark); line-height: 1.35; }
+  .form-note .reserve { display: block; margin-top: 5px; font-weight: 600; text-wrap: balance; }
+  .form-consent { margin-top: 8px; font-size: 12px; line-height: 1.4; color: rgba(39,34,26,0.55); text-align: center; }
+  .form-consent a { color: inherit; text-decoration: underline; }
+  form.lead-form label.form-optin { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; font-size: 12.5px; font-weight: 500; color: rgba(39,34,26,0.7); }
+  form.lead-form label.form-optin input { width: 16px; height: 16px; padding: 0; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
+  .lead-success p strong { color: var(--ink); }
+  .doubts { display: flex; flex-direction: column; gap: 14px; }
+  .doubts .trust-card { padding: 22px 24px; }
+  .doubt-review { margin: 0; padding: 26px 28px; background: var(--surface); border-radius: 14px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .doubt-review .stars { color: var(--accent); letter-spacing: 2px; margin-bottom: 10px; }
+  .doubt-review blockquote { margin: 0 0 14px; font-size: 17px; line-height: 1.5; color: #3a3327; }
+  .doubt-review figcaption { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .doubt-review figcaption span { font-weight: 500; color: rgba(39,34,26,0.55); }
+  @media (max-width: 780px) {
+    .lead-form-card .form-person h2, .lead-form-card .form-person h3 { font-size: 21px; }
+    .form-person img { width: 60px; height: 60px; }
+    .form-person { align-items: flex-start; }
+    .doubt-review blockquote { font-size: 15.5px; }
+  }
+
+  /* PHOTO HERO (wide screens): headline on top, the sauna in use under it, form on the right */
+  .hero-shot { display: none; }
+  @media (min-width: 1200px) {
+    .hero { background: #cbb596; }
+    .hero .hero-shot { display: block; position: absolute; z-index: 0; top: -40px; left: calc(50% - 810px); width: 1728px; height: 1152px; background: url('assets/hero-in-use.jpg?v=1') center / cover no-repeat; }
+    .hero .hero-overlay { background:
+      linear-gradient(180deg, rgba(20,17,12,.80) 0, rgba(20,17,12,.66) 170px, rgba(20,17,12,.30) 280px, rgba(20,17,12,0) 350px),
+      linear-gradient(90deg, rgba(20,17,12,0) 50%, rgba(20,17,12,.22) 100%); }
+    .hero .hero-inner { align-items: start; padding-top: 96px; }
+    .hero .hero-inner > div:first-child { min-width: 0; }
+    .hero .hero-badge { margin-bottom: 14px; }
+    .hero h1 { font-size: 46px; line-height: 1.05; width: 545px; max-width: none; margin-bottom: 12px; }
+    .hero .hero-sub { font-size: 17px; line-height: 1.5; width: 560px; max-width: none; margin-bottom: 0; min-height: 77px; color: rgba(252,246,236,0.92); }
+    .hero .hero-pills { grid-template-columns: 1fr; width: 236px; max-width: none; margin: 150px 0 0 306px; gap: 8px; }
+    .hero .hero-pills .wide { grid-column: auto; }
+    .hero .hero-pills span { background: rgba(39,34,26,0.62); border-color: rgba(252,246,236,0.22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  }
+  /* screens wider than the photo: the photo grows with the window so no edge shows */
+  @media (min-width: 1621px) {
+    .hero .hero-shot { left: 0; top: -2.47vw; width: 106.67vw; height: 71.11vw; }
+  }
+  @media (min-width: 1101px) and (max-width: 1199px) {
+    .hero-inner { grid-template-columns: 1fr; padding-bottom: 40px; }
+    .hero { background: #EFE9DD center 20% / cover no-repeat url('assets/hero-product-photo.jpg?v=2'); }
+  }
 
   /* TRUST STRIP */
   .trust-strip {
@@ -673,11 +740,11 @@
         <a href="#sauna-options">Sauna Options</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="#lead-form" class="cta-pill" onclick="scrollToLead(event)">Claim My Offer</a>
+      <a href="#lead-form" class="cta-pill" onclick="scrollToLead(event)">Get a consultation</a>
     </div>
     <div class="mobile-only header-right" style="justify-self:end">
       <a href="tel:+353899440170" class="call-btn geo-ie-only" hidden aria-label="Call David" onclick="window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO,source:'header'})"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
-      <a href="#lead-form" class="cta-pill" onclick="scrollToLead(event)"><span class="pill-long">Claim My Offer</span><span class="pill-short">Claim Offer</span></a>
+      <a href="#lead-form" class="cta-pill" onclick="scrollToLead(event)"><span class="pill-long">Get a consultation</span><span class="pill-short">Consultation</span></a>
       <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span></button>
     </div>
     <div class="mobile-menu" id="mobile-menu">
@@ -685,21 +752,19 @@
       <a href="#sauna-options" onclick="closeMenu()">Sauna Options</a>
       <a href="#faq" onclick="closeMenu()">FAQ</a>
       <a href="tel:+353899440170" class="geo-ie-only" hidden onclick="closeMenu();window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO,source:'menu'})">Call David: 089 944 0170</a>
-      <a href="#lead-form" class="btn" onclick="scrollToLead(event)">Claim My Offer</a>
+      <a href="#lead-form" class="btn" onclick="scrollToLead(event)">Get a consultation</a>
     </div>
   </header>
 
   <!-- HERO -->
   <section class="hero">
-    <video autoplay muted loop playsinline preload="auto" class="desktop-only">
-      <source src="assets/hero-video.mp4" type="video/mp4">
-    </video>
+    <div class="hero-shot" role="img" aria-label="A man relaxing in the Fitosauna steam sauna with his head out, in a bedroom"></div>
     <div class="hero-overlay"></div>
     <div class="hero-inner">
       <div>
-        <div class="hero-badge"><span class="desktop-copy">Handcrafted in Europe &middot; Since 2020</span><span class="mobile-copy">Handcrafted in Europe</span></div>
+        <div class="hero-badge"><span class="desktop-copy">Handcrafted in Latvia &middot; Since 2020</span><span class="mobile-copy">Handcrafted in Latvia</span></div>
         <h1><span class="desktop-copy">Your Private Home Sauna for Lifelong Well-Being</span><span class="mobile-copy">Your Private Home Sauna</span></h1>
-        <p class="hero-sub"><span class="desktop-copy geo-hero-d">A compact steam sauna that fits in just 1 m&sup2; - full spa-level relaxation at home, with no construction, no plumbing, and none of the five-figure price tag.</span><span class="mobile-copy geo-hero-m">Spa-level steam at home in just 1 m&sup2; - no plumbing or construction. From &euro;2,600.</span></p>
+        <p class="hero-sub"><span class="desktop-copy geo-hero-d">You sit inside with your head out, in warm steam at 40-45&deg;C. It fits in less than 1 m&sup2; and plugs into a standard socket.</span><span class="mobile-copy geo-hero-m">Spa-level steam at home in just 1 m&sup2; - no plumbing or construction. From &euro;2,600.</span></p>
         <div class="hero-pills">
           <span class="desktop-copy">30-day Money-back Guarantee</span>
           <span class="mobile-copy">30-day Guarantee</span>
@@ -713,14 +778,21 @@
       <div>
         <div class="lead-form-card" id="lead-form">
   <div class="lead-form-body">
-    <h2><span class="desktop-copy">Claim Your Personal Offer</span><span class="mobile-copy">Claim Your Personal Offer</span></h2>
-<p class="sub">Our <strong>biggest offer of the year</strong>: <strong>free delivery</strong> + a <strong>free steam generator</strong>!</p>    <form class="lead-form" onsubmit="submitLead(event, this)">
+    <p class="terms"><span class="price">From &euro;2,600, delivery and steam generator included</span>Pay on delivery or in instalments. 30 days to try it at home, with a full refund and free return.</p>
+    <div class="form-person">
+      <img src="assets/david-lynch.jpg" alt="David Lynch" width="68" height="68">
       <div>
-        <label for="name-1">Name</label>
-        <input type="text" id="name-1" name="name" placeholder="Your name">
+        <h2>Get a consultation by phone</h2>
+        <p><strong>David Lynch</strong>, <span class="geo-form-role">our distribution partner</span>, calls you for about 10 minutes to answer your questions.</p>
+      </div>
+    </div>
+    <form class="lead-form" onsubmit="submitLead(event, this)">
+      <div>
+        <label for="name-1">First name</label>
+        <input type="text" id="name-1" name="name" placeholder="Your first name" autocomplete="given-name">
       </div>
       <div>
-        <label for="phone-1">Phone Number</label>
+        <label for="phone-1">Mobile number</label>
         <div class="phone-group">
           <div class="code-dd" id="dd-1">
             <button type="button" class="dd-toggle" onclick="toggleCodeDropdown('dd-1')" aria-label="Country code">
@@ -737,31 +809,29 @@
             </div>
             <input type="hidden" id="code-1" name="phone-code" value="+353">
           </div>
-          <input type="tel" id="phone-1" name="phone" placeholder="Your phone number" required>
+          <input type="tel" id="phone-1" name="phone" placeholder="Your mobile number" inputmode="tel" autocomplete="tel-national" required>
         </div>
       </div>
       <div>
         <label for="email-1">Email</label>
-        <input type="email" id="email-1" name="email" placeholder="your@email.com">
+        <input type="email" id="email-1" name="email" placeholder="your@email.com" autocomplete="email">
       </div>
       <div class="error"></div>
-      <button type="submit" class="submit-btn"><span class="desktop-copy">Claim My Offer</span><span class="mobile-copy">Claim My Offer</span></button>
-                  <div class="hero-mobile-note">
-        <strong>Claim today and we reserve your offer for <span class="days-hl">10 days</span>.</strong>
-                <span>Takes less than a minute, no payment.</span>
-         <span>By claiming this offer, I agree that SIA Fitosauna or its authorized distributor may contact me by email, phone and WhatsApp. I can opt out anytime.</span>
-      </div>
+      <button type="submit" class="submit-btn">Get a consultation</button>
+      <div class="form-note">No payment now. No obligation.<span class="reserve">Free delivery and steam generator reserved for <span class="days-hl">10 days</span>.</span></div>
+      <div class="form-consent">By sending this form you agree that Fitosauna or its distribution partner may contact you about this enquiry by phone, WhatsApp and email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
+      <label class="form-optin"><input type="checkbox" id="optin-1" name="email-optin"> <span>Also email me tips and offers from Fitosauna. Optional.</span></label>
     </form>
   </div>
   <div class="lead-success">
     <div class="check">&#10003;</div>
-    <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>, for claiming your special offer!</h3>
-    <p><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
-    <p style="margin-top:14px">Our <span class="geo-partner">official distribution partner</span> will be in touch to introduce you to the Fitosauna steam sauna and discuss your personalized offer.</p>
-    <p style="margin-top:14px">In the meantime, scroll down to view pricing, discover how it works and explore its benefits.</p>
-    <p style="margin-top:14px;font-size:13px">No obligation to purchase.</p>
+    <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>.</h3>
+    <p><strong>David will call you<span class="geo-ie-only" hidden> from 089 944 0170</span>.</strong></p>
+    <p class="geo-ie-only" hidden style="margin-top:14px">Save the number so you recognise the call.</p>
+    <p style="margin-top:14px"><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
+    <p style="margin-top:14px">While you wait, the 2-minute video below shows how the sauna works.</p>
+    <p style="margin-top:14px;font-size:13px">No payment and no obligation.</p>
   </div>
-          <div class="lead-perk">From &euro;2,600 &middot; Free steam generator + <span class="geo-ship">EU shipping</span> included</div>
         </div>
       </div>
     </div>
@@ -798,12 +868,12 @@
    <div class="copy">
   <h2>Take a Look Inside Your Future Sauna</h2>
   <p>A 2-minute walkthrough - see how it works and hear why 1,000+ customers made the switch.</p>
-  <a href="#lead-form" class="btn desktop-only video-btn" onclick="scrollToLead(event)">Claim My Offer</a>
+  <a href="#lead-form" class="btn desktop-only video-btn" onclick="scrollToLead(event)">Get a consultation</a>
 </div>
 <div class="video-frame">
   <wistia-player media-id="tkq2wsc8o0" aspect="1.7777777777777777" player-color="05403A"></wistia-player>
 </div>
-<a href="#lead-form" class="btn mobile-only video-btn" style="margin-top:0;text-align:center;justify-content:center" onclick="scrollToLead(event)">Claim My Offer</a>
+<a href="#lead-form" class="btn mobile-only video-btn" style="margin-top:0;text-align:center;justify-content:center" onclick="scrollToLead(event)">Get a consultation</a>
   </section>
 
   <!-- IN-USE VIDEOS -->
@@ -843,7 +913,7 @@
         <div class="dots-row" id="trust-dots"></div>
       </div>
       <div class="cta-center">
-        <a href="#lead-form" class="btn" onclick="scrollToLead(event)">Claim My Offer</a>
+        <a href="#lead-form" class="btn" onclick="scrollToLead(event)">Get a consultation</a>
       </div>
     </div>
   </section>
@@ -874,10 +944,10 @@
       <h2>Handcrafted From High Quality Thermo Wood</h2>
     </div>
     <div style="margin-bottom:28px;padding:14px 20px;background:rgba(5,64,58,0.1);border:1px solid rgba(5,64,58,0.25);border-radius:12px;text-align:center;font-size:14.5px;font-weight:600;color:var(--accent-dark);">
-            <strong>Our biggest offer of the year:</strong> <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">free <span class="geo-ship">EU shipping</span></span> and a <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">complimentary steam generator</span> with every sauna. <strong>Claim today and we reserve it for <span class="days-hl">10 days</span>.</strong>
+            <strong>Our biggest offer of the year:</strong> <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">free <span class="geo-ship">EU shipping</span></span> and a <span style="color:var(--accent-dark);font-weight:800;text-transform:uppercase;">complimentary steam generator</span> with every sauna. <strong>Get a consultation today and we reserve it for <span class="days-hl">10 days</span>.</strong>
     </div>
         <div class="products-grid" id="products-grid"></div>
-    <div class="products-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Claim today to secure our biggest offer of the year for <span class="days-hl">10 days</span>: free shipping + free steam generator. No payment required.</span></div>
+    <div class="products-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Get a consultation today to secure our biggest offer of the year for <span class="days-hl">10 days</span>: free shipping + free steam generator. No payment required.</span></div>
   </section>
 
   <!-- TESTIMONIALS -->
@@ -899,53 +969,77 @@
   <section class="final-cta">
     <div class="wrap" style="padding:0">
       <div class="head">
-        <h2>Bring Spa-Level Wellness Home</h2>
-        <p>Free <span class="geo-ship">EU shipping</span> &middot; Free steam generator &middot; 30-day money-back guarantee</p>
+        <h2>Questions before you decide?</h2>
+        <p>Three things people ask most, and a short call with David for everything else.</p>
       </div>
       <div class="final-cta-grid">
-        <div class="final-cta-photo"><img src="assets/final-cta-photo-sm.jpg" alt="Fitosauna customer" onclick="openLightbox(['assets/final-cta-photo-sm.jpg'],0)"></div>
+        <div class="doubts">
+          <div class="trust-card"><div class="t-title">Never tried one?</div><div class="t-text">You have 30 days at home. If it isn't right, we refund the full price and cover return shipping.</div></div>
+          <div class="trust-card"><div class="t-title">Worried about the room?</div><div class="t-text">The steam stays inside the cabin. Only your head is outside, so moisture doesn't reach the walls or ceiling.</div></div>
+          <div class="trust-card"><div class="t-title">What does it cost to run?</div><div class="t-text">Most owners run it at 1 kW. That is less power than a typical kettle, and it plugs into a normal socket.</div></div>
+          <figure class="doubt-review">
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;After a hard week at work, stepping into the sauna is just perfect. I can enjoy the sauna's heat in my apartment and relax peacefully.&rdquo;</blockquote>
+            <figcaption>J&#257;nis <span>&middot; verified customer</span></figcaption>
+          </figure>
+        </div>
         <div class="lead-form-card" id="lead-form-2">
   <div class="lead-form-body">
-        <h3>Claim Your Personal Offer</h3>
-    <p class="sub">Our <strong>biggest offer of the year</strong>: <strong>free delivery</strong> + a <strong>free steam generator</strong>!</p>
-    <form class="lead-form" onsubmit="submitLead(event, this)">
-      <div><label for="name-2">Name</label><input type="text" id="name-2" name="name" placeholder="Your name"></div>
-      <div><label for="phone-2">Phone Number</label><div class="phone-group">
-        <div class="code-dd" id="dd-2">
-          <button type="button" class="dd-toggle" onclick="toggleCodeDropdown('dd-2')" aria-label="Country code">
-            <img id="flag-2" src="https://flagcdn.com/24x18/ie.png" alt="">
-            <span class="dd-code">+353</span>
-            <span class="dd-arrow">&#9662;</span>
-          </button>
-          <div class="dd-menu">
-            <div class="dd-search-wrap">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input type="text" class="dd-search" placeholder="Search" oninput="filterCodeList('dd-2', this.value)">
-            </div>
-            <div class="dd-list" id="dd-2-list"></div>
-          </div>
-          <input type="hidden" id="code-2" name="phone-code" value="+353">
-        </div>
-        <input type="tel" id="phone-2" name="phone" placeholder="Your phone number" required>
-      </div></div>
-      <div><label for="email-2">Email</label><input type="email" id="email-2" name="email" placeholder="your@email.com"></div>
-      <div class="error"></div>
-                  <button type="submit" class="submit-btn">Claim My Offer Now</button>
-      <div class="hero-mobile-note">
-        <strong>No payment. No obligation. Submit now and your offer is held for <span class="days-hl">10 days</span>.</strong>
-                <span>If you&rsquo;d like help before deciding, we&rsquo;re happy to answer your questions.</span>
-         <span>By claiming this offer, I agree that SIA Fitosauna or its authorized distributor may contact me by email, phone and WhatsApp. I can opt out anytime.</span>
+    <div class="form-person">
+      <img src="assets/david-lynch.jpg" alt="David Lynch" width="68" height="68">
+      <div>
+        <h3>Get a consultation by phone</h3>
+        <p><strong>David Lynch</strong>, <span class="geo-form-role">our distribution partner</span>, calls you for about 10 minutes to answer your questions.</p>
       </div>
+    </div>
+    <form class="lead-form" onsubmit="submitLead(event, this)">
+      <div>
+        <label for="name-2">First name</label>
+        <input type="text" id="name-2" name="name" placeholder="Your first name" autocomplete="given-name">
+      </div>
+      <div>
+        <label for="phone-2">Mobile number</label>
+        <div class="phone-group">
+          <div class="code-dd" id="dd-2">
+            <button type="button" class="dd-toggle" onclick="toggleCodeDropdown('dd-2')" aria-label="Country code">
+              <img id="flag-2" src="https://flagcdn.com/24x18/ie.png" alt="">
+              <span class="dd-code">+353</span>
+              <span class="dd-arrow">&#9662;</span>
+            </button>
+            <div class="dd-menu">
+              <div class="dd-search-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" class="dd-search" placeholder="Search" oninput="filterCodeList('dd-2', this.value)">
+              </div>
+              <div class="dd-list" id="dd-2-list"></div>
+            </div>
+            <input type="hidden" id="code-2" name="phone-code" value="+353">
+          </div>
+          <input type="tel" id="phone-2" name="phone" placeholder="Your mobile number" inputmode="tel" autocomplete="tel-national" required>
+        </div>
+      </div>
+      <div>
+        <label for="email-2">Email</label>
+        <input type="email" id="email-2" name="email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="error"></div>
+      <button type="submit" class="submit-btn">Get a consultation</button>
+      <div class="form-note">No payment now. No obligation.<span class="reserve">Free delivery and steam generator reserved for <span class="days-hl">10 days</span>.</span></div>
+      <div class="form-consent">By sending this form you agree that Fitosauna or its distribution partner may contact you about this enquiry by phone, WhatsApp and email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
+      <label class="form-optin"><input type="checkbox" id="optin-2" name="email-optin"> <span>Also email me tips and offers from Fitosauna. Optional.</span></label>
     </form>
+    <div class="lead-perk">30-day money-back guarantee &middot; 5-year warranty &middot; 1,000+ customers in 30+ countries</div>
   </div>
   <div class="lead-success">
     <div class="check">&#10003;</div>
-    <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>, for claiming your special offer!</h3>
-    <p><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
-    <p style="margin-top:14px">Our <span class="geo-partner">official distribution partner</span> will be in touch to introduce you to the Fitosauna steam sauna and discuss your personalized offer.</p>
-    <p style="margin-top:14px">In the meantime, scroll down to view pricing, discover how it works and explore its benefits.</p>
-    <p style="margin-top:14px;font-size:13px">No obligation to purchase.</p>
-  </div></div>
+    <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>.</h3>
+    <p><strong>David will call you<span class="geo-ie-only" hidden> from 089 944 0170</span>.</strong></p>
+    <p class="geo-ie-only" hidden style="margin-top:14px">Save the number so you recognise the call.</p>
+    <p style="margin-top:14px"><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
+    <p style="margin-top:14px">While you wait, the 2-minute video further up this page shows how the sauna works.</p>
+    <p style="margin-top:14px;font-size:13px">No payment and no obligation.</p>
+  </div>
+        </div>
       </div>
     </div>
   </section>
@@ -968,7 +1062,7 @@
           <h3>David Lynch</h3>
           <div class="contact-role geo-contact-role">Official distribution partner</div>
           <div class="contact-loc geo-contact-loc" hidden></div>
-          <p>After you claim your offer, David will call you to answer your questions and talk you through your options.</p>
+          <p>After you send the form, David will call you to answer your questions and talk you through your options.</p>
           <a class="contact-phone geo-ie-only" hidden href="tel:+353899440170" onclick="window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>089 944 0170</a>
         </div>
       </div>
@@ -1093,9 +1187,9 @@ function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').re
 // ---- Localisation: Netherlands / Ireland / EU default ----
 // Priority: ?geo=nl|ie|eu in the ad URL  >  visitor IP  >  EU wording.
 var GEO_TEXT = {
-  eu: { ship: 'EU shipping',                   pillFull: 'Free EU Shipping', pillMini: 'Free EU Shipping', flag: 'eu', heroD: '', heroM: '', partner: 'official distribution partner',       contactRole: 'Official distribution partner',                       contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
-  nl: { ship: 'delivery anywhere in the Netherlands', pillFull: 'Free Delivery in the Netherlands', pillMini: 'Free delivery', flag: 'nl', heroD: 'A compact steam sauna that fits in just 1 m\u00b2 - perfect for Dutch homes. No garden needed: place it in any room indoors, with no construction and no plumbing.', heroM: 'Perfect for Dutch homes - no garden needed, place it in any room indoors. From \u20ac2,600.',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
-  ie: { ship: 'delivery anywhere in Ireland',     pillFull: 'Free Delivery in Ireland', pillMini: 'Free delivery', flag: 'ie', heroD: 'A compact steam sauna that fits in just 1 m\u00b2 - perfect for Irish homes. No garden needed: place it in any room indoors, with no construction and no plumbing.', heroM: 'Perfect for Irish homes - no garden needed, place it in any room indoors. From \u20ac2,600.',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
+  eu: { formRole: 'our distribution partner', ship: 'EU shipping',                   pillFull: 'Free EU Shipping', pillMini: 'Free EU Shipping', flag: 'eu', heroD: '', heroM: '', partner: 'official distribution partner',       contactRole: 'Official distribution partner',                       contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
+  nl: { formRole: 'our distribution partner for the Netherlands', ship: 'delivery anywhere in the Netherlands', pillFull: 'Free Delivery in the Netherlands', pillMini: 'Free delivery', flag: 'nl', heroD: 'You sit inside with your head out, in warm steam at 40-45\u00b0C. Perfect for Dutch homes: no garden needed, it fits in less than 1 m\u00b2 and plugs into a standard socket.', heroM: 'Perfect for Dutch homes - no garden needed, place it in any room indoors. From \u20ac2,600.',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
+  ie: { formRole: 'our distribution partner in Ireland', ship: 'delivery anywhere in Ireland',     pillFull: 'Free Delivery in Ireland', pillMini: 'Free delivery', flag: 'ie', heroD: 'You sit inside with your head out, in warm steam at 40-45\u00b0C. Perfect for Irish homes: no garden needed, it fits in less than 1 m\u00b2 and plugs into a standard socket.', heroM: 'Perfect for Irish homes - no garden needed, place it in any room indoors. From \u20ac2,600.',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
 };
 var GEO = 'eu';
 (function initGeo() {
@@ -1114,6 +1208,7 @@ function applyGeo() {
     el.querySelector('.pill-flag').src = 'https://flagcdn.com/24x18/' + t.flag + '.png';
   });
   document.querySelectorAll('.geo-partner').forEach(function (el) { el.textContent = t.partner; });
+  document.querySelectorAll('.geo-form-role').forEach(function (el) { el.textContent = t.formRole; });
   document.body.classList.toggle('geo-ie', GEO === 'ie');
   [['.geo-hero-d', t.heroD], ['.geo-hero-m', t.heroM]].forEach(function (p) {
     var el = document.querySelector(p[0]);
@@ -1306,6 +1401,9 @@ function submitLead(e, form) {
   var fullPhone = phoneCode + ' ' + phone;
   var utms = readUtms();
   var leadId = newLeadId();
+  var formPos = card.id === 'lead-form-2' ? 'bottom' : 'hero';
+  var optinEl = form.querySelector('[name=email-optin]');
+  var emailOptin = !!(optinEl && optinEl.checked);
   var lp = {
     time_s: Math.round(ENG.activeMs / 1000),
     scroll_pct: ENG.maxScroll,
@@ -1341,6 +1439,8 @@ function submitLead(e, form) {
       utm_campaign: utms.utm_campaign || '',
       utm_content: utms.utm_content || '',
       lp_country: GEO,
+      lp_form: formPos,
+      email_optin: emailOptin,
       offer_valid_until: untilIso
     });
   }
@@ -1356,6 +1456,8 @@ function submitLead(e, form) {
     'Lead UTM campaign': utms.utm_campaign || '',
     'Lead UTM content': utms.utm_content || '',
     'Lead LP country': GEO,
+    'Lead form position': formPos,
+    'Email opt-in': emailOptin,
     'Offer valid until': untilIso
   }]);
   try { localStorage.setItem('fs_lead', JSON.stringify({ id: leadId, email: email, ts: Date.now() })); } catch (err) {}
@@ -1536,7 +1638,7 @@ PRODUCTS.forEach(function (p, pIndex) {
       '<div class="bundle-tabs"></div>' +
       '<div class="bundle-items"></div>' +
       '<div class="specs-grid">' + p.specs.map(function (s) { return '<div><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v) + '</div></div>'; }).join('') + '</div>' +
-      '<a href="#lead-form" class="btn" onclick="scrollToLead(event)">Claim My Offer</a>' +
+      '<a href="#lead-form" class="btn" onclick="scrollToLead(event)">Get a consultation</a>' +
     '</div>';
   productsGrid.appendChild(card);
 
