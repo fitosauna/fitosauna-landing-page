@@ -455,7 +455,6 @@
   .contact-photo { width: 128px; height: 128px; flex: none; border-radius: 50%; object-fit: cover; border: 3px solid var(--surface); box-shadow: 0 0 0 1px rgba(39,34,26,0.15); }
   .contact-eyebrow { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
   .contact-card h3 { font-size: 26px; line-height: 1.15; }
-  .contact-role { margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--accent-dark); }
   .contact-loc { margin-top: 2px; font-size: 14px; color: rgba(39,34,26,0.6); }
   .contact-phone { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; }
   .contact-phone:hover { background: var(--accent-dark); color: #fff; }
@@ -781,7 +780,7 @@
       <img src="assets/david-lynch.jpg" alt="David Lynch" width="68" height="68">
       <div>
         <h2>Get a consultation by phone</h2>
-        <p><strong>David Lynch</strong>, <span class="geo-form-role">our distribution partner</span>, calls you for about 10 minutes to answer your questions.</p>
+        <p><strong>David Lynch</strong> calls you for about 10 minutes to answer your questions.</p>
       </div>
     </div>
     <form class="lead-form" onsubmit="submitLead(event, this)">
@@ -817,7 +816,7 @@
       <div class="error"></div>
       <button type="submit" class="submit-btn">Get a consultation</button>
       <div class="form-note">No payment now. No obligation.<span class="reserve">Free delivery and steam generator reserved for <span class="days-hl">10 days</span>.</span></div>
-      <div class="form-consent">By sending this form you agree that Fitosauna or its distribution partner may contact you about this enquiry by phone/WhatsApp/email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
+      <div class="form-consent">By sending this form you agree that Fitosauna may contact you about this enquiry by phone/WhatsApp/email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
     </form>
   </div>
   <div class="lead-success">
@@ -986,7 +985,7 @@
       <img src="assets/david-lynch.jpg" alt="David Lynch" width="68" height="68">
       <div>
         <h3>Get a consultation by phone</h3>
-        <p><strong>David Lynch</strong>, <span class="geo-form-role">our distribution partner</span>, calls you for about 10 minutes to answer your questions.</p>
+        <p><strong>David Lynch</strong> calls you for about 10 minutes to answer your questions.</p>
       </div>
     </div>
     <form class="lead-form" onsubmit="submitLead(event, this)">
@@ -1022,7 +1021,7 @@
       <div class="error"></div>
       <button type="submit" class="submit-btn">Get a consultation</button>
       <div class="form-note">No payment now. No obligation.<span class="reserve">Free delivery and steam generator reserved for <span class="days-hl">10 days</span>.</span></div>
-      <div class="form-consent">By sending this form you agree that Fitosauna or its distribution partner may contact you about this enquiry by phone/WhatsApp/email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
+      <div class="form-consent">By sending this form you agree that Fitosauna may contact you about this enquiry by phone/WhatsApp/email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
     </form>
     <div class="lead-perk">30-day money-back guarantee &middot; 5-year warranty &middot; 1,000+ customers in 30+ countries</div>
   </div>
@@ -1052,11 +1051,10 @@
   <section id="contact" class="contact-section section-pad">
     <div class="wrap contact-grid">
       <div class="contact-card contact-person">
-        <img class="contact-photo" src="assets/david-lynch.jpg" alt="David Lynch, Fitosauna distribution partner" width="128" height="128" loading="lazy">
+        <img class="contact-photo" src="assets/david-lynch.jpg" alt="David Lynch, Fitosauna" width="128" height="128" loading="lazy">
         <div>
           <div class="contact-eyebrow">Your local contact</div>
           <h3>David Lynch</h3>
-          <div class="contact-role geo-contact-role">Official distribution partner</div>
           <div class="contact-loc geo-contact-loc" hidden></div>
           <p>After you send the form, David will call you to answer your questions and talk you through your options.</p>
           <a class="contact-phone geo-ie-only" hidden href="tel:+353899440170" onclick="window.dataLayer&&dataLayer.push({event:'contact_phone_click',lp_country:GEO})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>089 944 0170</a>
@@ -1183,9 +1181,9 @@ function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').re
 // ---- Localisation: Netherlands / Ireland / EU default ----
 // Priority: ?geo=nl|ie|eu in the ad URL  >  visitor IP  >  EU wording.
 var GEO_TEXT = {
-  eu: { formRole: 'our distribution partner', ship: 'EU shipping',                   pillFull: 'Free EU Shipping', pillMini: 'Free EU Shipping', flag: 'eu', heroD: '', heroM: '', partner: 'official distribution partner',       contactRole: 'Official distribution partner',                       contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
-  nl: { formRole: 'our distribution partner for the Netherlands', ship: 'delivery anywhere in the Netherlands', pillFull: 'Free Delivery in the Netherlands', pillMini: 'Free delivery', flag: 'nl', heroD: 'You sit inside with your head out, in warm steam at 40-45\u00b0C. Perfect for Dutch homes: no garden needed, it fits in less than 1 m\u00b2 and plugs into a standard socket.', heroM: 'Perfect for Dutch homes - no garden needed, place it in any room indoors. From \u20ac2,600.',   partner: 'official distribution partner, David Lynch,', contactRole: 'Official distribution partner for the Netherlands', contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
-  ie: { formRole: 'our distribution partner in Ireland', ship: 'delivery anywhere in Ireland',     pillFull: 'Free Delivery in Ireland', pillMini: 'Free delivery', flag: 'ie', heroD: 'You sit inside with your head out, in warm steam at 40-45\u00b0C. Perfect for Irish homes: no garden needed, it fits in less than 1 m\u00b2 and plugs into a standard socket.', heroM: 'Perfect for Irish homes - no garden needed, place it in any room indoors. From \u20ac2,600.',           partner: 'official Irish distribution partner, David Lynch,', contactRole: 'Official Irish distribution partner',           contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
+  eu: { ship: 'EU shipping',                   pillFull: 'Free EU Shipping', pillMini: 'Free EU Shipping', flag: 'eu', heroD: '', heroM: '',  contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
+  nl: { ship: 'delivery anywhere in the Netherlands', pillFull: 'Free Delivery in the Netherlands', pillMini: 'Free delivery', flag: 'nl', heroD: 'You sit inside with your head out, in warm steam at 40-45\u00b0C. Perfect for Dutch homes: no garden needed, it fits in less than 1 m\u00b2 and plugs into a standard socket.', heroM: 'Perfect for Dutch homes - no garden needed, place it in any room indoors. From \u20ac2,600.',    contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
+  ie: { ship: 'delivery anywhere in Ireland',     pillFull: 'Free Delivery in Ireland', pillMini: 'Free delivery', flag: 'ie', heroD: 'You sit inside with your head out, in warm steam at 40-45\u00b0C. Perfect for Irish homes: no garden needed, it fits in less than 1 m\u00b2 and plugs into a standard socket.', heroM: 'Perfect for Irish homes - no garden needed, place it in any room indoors. From \u20ac2,600.',            contactLoc: 'County Cork, Ireland', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
 };
 var GEO = 'eu';
 (function initGeo() {
@@ -1203,8 +1201,6 @@ function applyGeo() {
     el.querySelector('.pill-mini').textContent = t.pillMini;
     el.querySelector('.pill-flag').src = 'https://flagcdn.com/24x18/' + t.flag + '.png';
   });
-  document.querySelectorAll('.geo-partner').forEach(function (el) { el.textContent = t.partner; });
-  document.querySelectorAll('.geo-form-role').forEach(function (el) { el.textContent = t.formRole; });
   document.body.classList.toggle('geo-ie', GEO === 'ie');
   [['.geo-hero-d', t.heroD], ['.geo-hero-m', t.heroM]].forEach(function (p) {
     var el = document.querySelector(p[0]);
@@ -1214,7 +1210,6 @@ function applyGeo() {
   });
   if (typeof renderTestimonials === 'function' && document.getElementById('reviews-scroll').children.length) renderTestimonials();
   document.querySelectorAll('.geo-ie-only').forEach(function (el) { el.hidden = (GEO !== 'ie'); });
-  document.querySelectorAll('.geo-contact-role').forEach(function (el) { el.textContent = t.contactRole; });
   document.querySelectorAll('.geo-contact-loc').forEach(function (el) { el.textContent = t.contactLoc; el.hidden = !t.contactLoc; });
   var img = document.getElementById('trust-shipping-img');
   if (img) { img.src = t.badge; img.alt = t.alt; }
