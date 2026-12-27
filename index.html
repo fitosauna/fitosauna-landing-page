@@ -177,6 +177,12 @@
   .lead-success p strong { color: var(--ink); }
   .lead-success .see-more { display: block; margin: 20px auto 0; padding: 16px 18px; max-width: 340px; background: rgb(251,241,223); border: 1px solid rgb(210,148,45); border-radius: 12px; font-size: 15px; line-height: 1.45; color: var(--ink); text-decoration: none; text-wrap: balance; }
   .lead-success .see-more strong { display: block; font-size: 18px; margin-bottom: 2px; color: var(--accent); }
+  .lead-success .see-room { display: inline-block; margin-top: 8px; padding: 10px 8px; font-size: 15px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .room-view { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: 26px; padding: 22px 26px; background: var(--card); border: 1px solid rgba(39,34,26,0.12); border-radius: 20px; }
+  .room-view h3 { font-size: 21px; margin: 0 0 4px; }
+  .room-view p { font-size: 15px; line-height: 1.5; margin: 0; color: rgba(39,34,26,0.7); }
+  .room-view a { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1.5px solid var(--accent); border-radius: 10px; font-size: 15.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  @media (max-width: 767px) { .room-view { flex-direction: column; align-items: stretch; text-align: center; padding: 22px 18px; } }
   .lead-success .see-more .arrow { display: block; margin-top: 4px; font-size: 24px; line-height: 1; color: var(--accent); }
   #how-it-works { scroll-margin-top: 70px; }
   .doubts { display: flex; flex-direction: column; gap: 14px; }
@@ -822,7 +828,8 @@
     <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>.</h3>
     <p style="margin-top:14px"><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
     <a class="see-more" href="#how-it-works"><strong>Scroll down to see more</strong>See how it works, models and prices while you wait for the call<span class="arrow" aria-hidden="true">&darr;</span></a>
-    <p style="margin-top:14px;font-size:13px">No payment and no obligation.</p>
+    <a class="see-room" href="https://fitosauna.com/3d/" target="_blank" rel="noopener">See the sauna in your room &rarr;</a>
+    <p style="margin-top:6px;font-size:13px">No payment and no obligation.</p>
   </div>
         </div>
       </div>
@@ -939,6 +946,13 @@
       Every sauna includes a 4 L, 2 kW steam generator and free <span class="geo-ship">EU shipping</span>.
     </div>
         <div class="products-grid" id="products-grid"></div>
+    <div class="room-view">
+      <div>
+        <h3>Will it fit in your home?</h3>
+        <p><span class="desktop-copy">Scan a code with your phone and see our Round sauna in your room, in real size. No app needed.</span><span class="mobile-copy">See our Round sauna in your room, in real size, with your phone camera. No app needed.</span></p>
+      </div>
+      <a href="https://fitosauna.com/3d/" target="_blank" rel="noopener">See it in your room</a>
+    </div>
   </section>
 
   <!-- TESTIMONIALS -->
@@ -1025,7 +1039,8 @@
     <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>.</h3>
     <p style="margin-top:14px"><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
     <a class="see-more" href="https://fitosauna.com/" target="_blank" rel="noopener"><strong>Want to learn more?</strong>Visit fitosauna.com while you wait for the call<span class="arrow" aria-hidden="true">&rarr;</span></a>
-    <p style="margin-top:14px;font-size:13px">No payment and no obligation.</p>
+    <a class="see-room" href="https://fitosauna.com/3d/" target="_blank" rel="noopener">See the sauna in your room &rarr;</a>
+    <p style="margin-top:6px;font-size:13px">No payment and no obligation.</p>
   </div>
         </div>
       </div>
