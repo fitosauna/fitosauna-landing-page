@@ -175,6 +175,10 @@
   .form-consent { margin-top: 8px; font-size: 12px; line-height: 1.4; color: rgba(39,34,26,0.55); text-align: center; }
   .form-consent a { color: inherit; text-decoration: underline; }
   .lead-success p strong { color: var(--ink); }
+  .lead-success .see-more { display: block; margin: 20px auto 0; padding: 16px 18px; max-width: 340px; background: rgb(251,241,223); border: 1px solid rgb(210,148,45); border-radius: 12px; font-size: 15px; line-height: 1.45; color: var(--ink); text-decoration: none; text-wrap: balance; }
+  .lead-success .see-more strong { display: block; font-size: 18px; margin-bottom: 2px; color: var(--accent); }
+  .lead-success .see-more .arrow { display: block; margin-top: 4px; font-size: 24px; line-height: 1; color: var(--accent); }
+  #how-it-works { scroll-margin-top: 70px; }
   .doubts { display: flex; flex-direction: column; gap: 14px; }
   .doubts .trust-card { padding: 22px 24px; }
   .doubt-review { margin: 0; padding: 26px 28px; background: var(--surface); border-radius: 14px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -819,7 +823,7 @@
     <p><strong>David will call you<span class="geo-ie-only" hidden> from 089 944 0170</span>.</strong></p>
     <p class="geo-ie-only" hidden style="margin-top:14px">Save the number so you recognise the call.</p>
     <p style="margin-top:14px"><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
-    <p style="margin-top:14px">While you wait, the 2-minute video below shows how the sauna works.</p>
+    <a class="see-more" href="#how-it-works"><strong>Scroll down to see more</strong>How it works, models, prices and reviews<span class="arrow" aria-hidden="true">&darr;</span></a>
     <p style="margin-top:14px;font-size:13px">No payment and no obligation.</p>
   </div>
         </div>
@@ -854,7 +858,7 @@
   </section>
 
   <!-- VIDEO OVERVIEW -->
-  <section class="video-overview">
+  <section id="how-it-works" class="video-overview">
    <div class="copy">
   <h2>Take a Look Inside Your Future Sauna</h2>
   <p>A 2-minute walkthrough - see how it works and hear why 1,000+ customers made the switch.</p>
@@ -1024,7 +1028,7 @@
     <p><strong>David will call you<span class="geo-ie-only" hidden> from 089 944 0170</span>.</strong></p>
     <p class="geo-ie-only" hidden style="margin-top:14px">Save the number so you recognise the call.</p>
     <p style="margin-top:14px"><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
-    <p style="margin-top:14px">While you wait, the 2-minute video further up this page shows how the sauna works.</p>
+    <a class="see-more" href="#how-it-works"><strong>Scroll up to see more</strong>How it works, models, prices and reviews<span class="arrow" aria-hidden="true">&uarr;</span></a>
     <p style="margin-top:14px;font-size:13px">No payment and no obligation.</p>
   </div>
         </div>
@@ -1401,6 +1405,9 @@ function submitLead(e, form) {
   var fnEl = card.querySelector('.lead-firstname'), fnWrap = card.querySelector('.lead-firstname-wrap');
   if (fnEl && firstName) { fnEl.textContent = firstName; } else if (fnWrap) { fnWrap.style.display = 'none'; }
     card.classList.add('submitted');
+  // the card gets shorter after sending: bring the thank-you message back into view if its top is hidden
+  var cardTop = card.getBoundingClientRect().top;
+  if (cardTop < 70) window.scrollBy({ top: cardTop - 84, behavior: 'smooth' });
   // WhatsApp consent: server-side call (private key stays on the server); live domain only
   if (window.location.hostname === 'special-offer.fitosauna.com') {
     fetch('/api/whatsapp-consent.php', {
