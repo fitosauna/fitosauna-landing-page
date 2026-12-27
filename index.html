@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fitosauna - Your Private Home Sauna</title>
-<meta name="description" content="A compact steam sauna for your home, handcrafted in Latvia. You sit inside with your head out, in moist steam at 40-45&deg;C. It fits in less than 1 m&sup2; and plugs into a standard socket.">
+<meta name="description" content="A compact steam sauna for your home, handcrafted in Latvia. You sit inside with your head out, in moist steam. It takes up less than 1 m&sup2;, heats up in less than 15 minutes and plugs into a standard socket.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fitosauna">
 <meta property="og:title" content="Your private home sauna | Fitosauna">
-<meta property="og:description" content="A compact steam sauna for your home, handcrafted in Latvia. You sit inside with your head out, in moist steam at 40-45&deg;C. It fits in less than 1 m&sup2; and plugs into a standard socket.">
+<meta property="og:description" content="A compact steam sauna for your home, handcrafted in Latvia. You sit inside with your head out, in moist steam. It takes up less than 1 m&sup2;, heats up in less than 15 minutes and plugs into a standard socket.">
 <meta property="og:url" content="https://special-offer.fitosauna.com/">
 <meta property="og:image" content="https://special-offer.fitosauna.com/assets/og-preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -761,7 +761,7 @@
       <div>
         <div class="hero-badge"><span class="desktop-copy">Handcrafted in Latvia &middot; Since 2020</span><span class="mobile-copy">Handcrafted in Latvia</span></div>
         <h1>Your Private Home Sauna</h1>
-        <p class="hero-sub"><span class="desktop-copy geo-hero-d">You sit inside with your head out, in moist steam at 40-45&deg;C. It fits in less than 1 m&sup2; and plugs into a standard socket.</span><span class="mobile-copy geo-hero-m">Spa-level steam at home in just 1 m&sup2; - no plumbing or construction. From &euro;2,600.</span></p>
+        <p class="hero-sub"><span class="desktop-copy geo-hero-d">You sit inside with your head out, in moist steam. It takes up less than 1 m&sup2;, heats up in less than 15 minutes and plugs into a standard socket.</span><span class="mobile-copy geo-hero-m">Spa-level steam at home. Takes up less than 1 m&sup2; and heats up in less than 15 minutes. No plumbing or building work. From &euro;2,600.</span></p>
         <div class="hero-pills">
           <span class="desktop-copy">30-day Money-back Guarantee</span>
           <span class="mobile-copy">30-day Guarantee</span>
@@ -1160,6 +1160,7 @@ var TESTIMONIALS = [
 ];
 
 var FAQS = [
+  { q: 'Is it hot enough?', a: 'Yes. You set the temperature yourself, and most people like 40-45\u00b0C. The air is close to 100% humid, so it feels much hotter than the same temperature in a dry sauna.' },
   { q: 'How do I install and care for my sauna?', a: 'The Round and Oval models arrive fully assembled. Simply put the sauna in place and plug it into a standard socket. The new Square model arrives disassembled and requires assembly before use. Wipe down your sauna after each session and clean it regularly. If you move home, you can take it apart into panels for transport.' },
   { q: 'Can the sauna be placed outdoors?', a: 'Yes, Fitosauna can be used outdoors in covered or sheltered areas. However, we recommend protecting it from direct rain and extreme cold to prolong its lifespan.' },
   { q: 'Can the sauna be relocated?', a: 'Yes. The sauna is designed to be portable. It can be disassembled into panels and reassembled at a new location with minimal effort. If there are any obstacles or doorways with frames narrower than 79 cm on the way to the intended room, the sauna will need to be disassembled.' },
@@ -1176,8 +1177,8 @@ function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').re
 // Priority: ?geo=nl|ie|eu in the ad URL  >  visitor IP  >  EU wording.
 var GEO_TEXT = {
   eu: { ship: 'EU shipping',                   pillFull: 'Free EU Shipping', pillMini: 'Free EU Shipping', flag: 'eu', heroD: '', heroM: '',  contactLoc: '',                         badge: 'assets/trust-eu-shipping.png', alt: 'Ships across the EU - tracked and insured' },
-  nl: { ship: 'delivery anywhere in the Netherlands', pillFull: 'Free Delivery in the Netherlands', pillMini: 'Free delivery', flag: 'nl', heroD: 'You sit inside with your head out, in moist steam at 40-45\u00b0C. Perfect for Dutch homes: no garden needed, it fits in less than 1 m\u00b2 and plugs into a standard socket.', heroM: 'Perfect for Dutch homes - no garden needed, place it in any room indoors. From \u20ac2,600.',    contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
-  ie: { ship: 'delivery anywhere in Ireland',     pillFull: 'Free Delivery in Ireland', pillMini: 'Free Delivery in Ireland', flag: 'ie', heroD: 'Handcrafted from premium thermo wood and stainless steel, built to last. Enjoy moist steam at 40-45°C in less than 1 m². No plumbing required.', heroM: 'Handcrafted from premium thermo wood and stainless steel, built to last. Enjoy moist steam at 40-45°C in less than 1 m². No plumbing required. From\u00a0€2,600.', contactLoc: 'Fitosauna consultant, County Cork', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
+  nl: { ship: 'delivery anywhere in the Netherlands', pillFull: 'Free Delivery in the Netherlands', pillMini: 'Free delivery', flag: 'nl', heroD: 'You sit inside with your head out, in moist steam. Perfect for Dutch homes: no garden needed. It takes up less than 1 m\u00b2, heats up in less than 15 minutes and plugs into a standard socket.', heroM: 'Perfect for Dutch homes: no garden needed. Takes up less than 1 m\u00b2 and heats up in less than 15 minutes. From \u20ac2,600.',    contactLoc: '',                         badge: 'assets/trust-nl-shipping.png', alt: 'Ships across the Netherlands - tracked and insured' },
+  ie: { ship: 'delivery anywhere in Ireland',     pillFull: 'Free Delivery in Ireland', pillMini: 'Free Delivery in Ireland', flag: 'ie', heroD: 'Moist steam sauna, handcrafted from premium thermo wood and stainless steel. It takes up less than 1 m² and heats up in less than 15 minutes. No plumbing or building work.', heroM: 'Moist steam sauna, handcrafted from premium thermo wood and stainless steel. It takes up less than 1 m² and heats up in less than 15 minutes. No plumbing or building work. From\u00a0€2,600.', contactLoc: 'Fitosauna consultant, County Cork', badge: 'assets/trust-ie-shipping.png', alt: 'Ships across Ireland - tracked and insured' }
 };
 var GEO = 'eu';
 (function initGeo() {
