@@ -68,3 +68,25 @@ jobs:
           SSH="ssh -o IdentitiesOnly=yes -o BatchMode=yes -i $HOME/.ssh/deploy_key -p $SSH_PORT"
           rsync $FLAGS -e "$SSH" index.html favicon.svg "$SSH_USER@$SSH_HOST:$REMOTE_PATH/"
           rsync $FLAGS -e "$SSH" assets/ "$SSH_USER@$SSH_HOST:$REMOTE_PATH/assets/"
+
+      # SiteGround keeps a server-side copy of the page (dynamic cache). Without a purge,
+      # the plain URL can show the old page for hours after an upload.
+      - name: Purge SiteGround page cache
+        if: ${{ inputs.dry_run == false }}
+        continue-on-error: true
+        env:
+          SSH_USER: ${{ secrets.SG_USER }}
+          SSH_HOST: ${{ secrets.SG_HOST }}
+          SSH_PORT: ${{ secrets.SG_PORT }}
+        run: |
+          SSH_USER=$(printf '%s' "$SSH_USER" | tr -d ' \r\n\t')
+          SSH_HOST=$(printf '%s' "$SSH_HOST" | tr -d ' \r\n\t')
+          SSH_PORT=$(printf '%s' "$SSH_PORT" | tr -d ' \r\n\t')
+          SSH="ssh -o IdentitiesOnly=yes -o BatchMode=yes -i $HOME/.ssh/deploy_key -p $SSH_PORT"
+          SITE=special-offer.fitosauna.com
+          $SSH "$SSH_USER@$SSH_HOST" "
+            echo -n 'purge via localhost: ';  curl -s -m 20 -o /dev/null -w '%{http_code}\n' -X PURGE -H 'Host: $SITE' 'http://127.0.0.1/(.*)' || true
+            echo -n 'purge via hostname: ';   curl -s -m 20 -o /dev/null -w '%{http_code}\n' -X PURGE 'https://$SITE/(.*)' || true
+            echo -n 'purge home page: ';      curl -s -m 20 -o /dev/null -w '%{http_code}\n' -X PURGE 'https://$SITE/' || true
+            echo 'headers of the home page now:'; curl -s -m 20 -I 'https://$SITE/' | grep -i -E 'x-proxy-cache|x-cache|cf-cache|age:|cache-control|server:' || true
+          "
