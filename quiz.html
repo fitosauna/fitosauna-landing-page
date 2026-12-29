@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which sauna type suits you best? | Fitosauna</title>
+<meta name="description" content="Steam, infrared or dry? Answer 4 quick questions and see which sauna type suits you best.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fitosauna">
+<meta property="og:title" content="Which sauna type suits you best?">
+<meta property="og:description" content="Steam, infrared or dry? 4 quick questions, under a minute.">
+<meta property="og:image" content="https://special-offer.fitosauna.com/assets/og-preview.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P8QW4LPF');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/quiz-steam.webp">
+<script src="assets/countries.js"></script>
+<style>
+  :root {
+    --ink: #27221A;
+    --surface: #FCF6EC;
+    --card: #F3EDE2;
+    --accent: #05403A;
+    --accent-dark: #032E29;
+    --dark: #27221A;
+    --cream: #F3EDE2;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--surface); font-family: 'Archivo', sans-serif; color: var(--ink); overflow-x: hidden; }
+  h1, h2, h3 { font-family: 'Archivo', sans-serif; font-weight: 500; margin: 0; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  input::placeholder { color: rgba(39,34,26,0.45); }
+  [hidden] { display: none !important; }
+  .days-hl { display: inline-block; padding: 0 9px; margin: 0 1px; border-radius: 999px; background: rgb(251,226,170); border: 1px solid rgb(210,148,45); color: var(--accent-dark); font-weight: 800; white-space: nowrap; line-height: 1.5; }
+
+  .q-header { background: var(--dark); padding: 15px 20px; display: flex; justify-content: center; }
+  .q-header a { color: #FCF6EC; display: block; }
+  .q-header svg { height: 16px; width: auto; display: block; }
+  .q-wrap { max-width: 640px; margin: 0 auto; padding: 22px 16px 56px; }
+
+  /* progress */
+  .q-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .q-progress .label { flex: none; font: 600 12px/1.2 'Archivo Narrow', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: rgba(39,34,26,0.6); }
+  .q-progress .bar { flex: 1; height: 6px; background: rgba(39,34,26,0.12); border-radius: 99px; overflow: hidden; }
+  .q-progress .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
+  .q-back { flex: none; background: none; border: 0; padding: 6px 4px; font: 600 13px 'Archivo', sans-serif; color: rgba(39,34,26,0.6); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* intro (first question only) */
+  .q-intro { margin-bottom: 18px; }
+  .q-intro h1 { font-size: clamp(27px, 7.4vw, 38px); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+  .q-intro p { margin-top: 8px; font-size: 16px; line-height: 1.4; color: rgba(39,34,26,0.7); }
+
+  /* question */
+  .q-question { font-size: clamp(21px, 5.6vw, 26px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+  .q-intro + .q-step .q-question { font-size: clamp(19px, 5.2vw, 23px); }
+  .q-why { margin-top: 6px; font-size: 14px; line-height: 1.4; color: rgba(39,34,26,0.6); }
+  .q-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .q-answers.text { grid-template-columns: 1fr; }
+  .ans { position: relative; display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--card); border: 1.5px solid rgba(39,34,26,0.14); border-radius: 14px; overflow: hidden; cursor: pointer; font-family: 'Archivo', sans-serif; color: var(--ink); -webkit-tap-highlight-color: transparent; transition: border-color .15s, box-shadow .15s, opacity .2s; }
+  .ans img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: rgba(39,34,26,0.08); }
+  .ans .t { display: block; padding: 11px 12px 13px; font-size: 15px; line-height: 1.25; font-weight: 600; }
+  .ans.no-img { justify-content: center; min-height: 58px; }
+  .ans.no-img .t { padding: 16px 16px; font-size: 16px; }
+  .q-answers:not(.text) .ans.no-img { align-items: center; text-align: center; background: transparent; border-style: dashed; }
+  .q-answers:not(.text) .ans.no-img:nth-child(odd):last-child { grid-column: 1 / -1; }
+  .ans:hover { border-color: var(--accent); }
+  .ans:focus-visible { outline: 3px solid rgba(5,64,58,.35); outline-offset: 2px; }
+  .ans.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .ans.sel::after { content: '\2713'; position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--cream); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .ans.no-img.sel::after { top: 50%; transform: translateY(-50%); right: 12px; }
+  .q-answers.answered .ans:not(.sel) { opacity: .5; }
+
+  /* fact after an answer */
+  .q-fact { margin-top: 14px; padding: 16px 16px 16px 18px; background: rgb(251,241,223); border-left: 3px solid rgb(210,148,45); border-radius: 12px; animation: factIn .3s ease; }
+  @keyframes factIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .q-fact .k { font: 600 12px/1.2 'Archivo Narrow', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 5px; }
+  .q-fact p { font-size: 16px; line-height: 1.42; }
+  .q-fact .src { margin-top: 6px; font-size: 12px; color: rgba(39,34,26,0.55); }
+  .q-next { width: 100%; margin-top: 14px; background: var(--accent); color: var(--cream); font: 600 17px 'Archivo', sans-serif; letter-spacing: .2px; border: 0; border-radius: 11px; padding: 16px 24px; cursor: pointer; }
+  .q-next:hover { background: var(--accent-dark); }
+
+  /* result */
+  .r-eyebrow { font: 600 12px/1.2 'Archivo Narrow', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 8px; }
+  .r-head h1 { font-size: clamp(28px, 7.6vw, 40px); line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+  .r-photo { margin-top: 16px; border-radius: 16px; overflow: hidden; }
+  .r-photo img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .r-text { margin-top: 16px; font-size: 17px; line-height: 1.5; }
+  .r-reasons { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .r-reasons li { position: relative; padding-left: 30px; font-size: 16px; line-height: 1.4; font-weight: 500; }
+  .r-reasons li::before { content: '\2713'; position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 50%; background: rgba(5,64,58,0.14); color: var(--accent); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .r-end { margin-top: 16px; font-size: 15px; line-height: 1.45; color: rgba(39,34,26,0.7); }
+  .r-block { margin-top: 28px; }
+  .r-block > h2 { font-size: clamp(22px, 5.8vw, 28px); line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 12px; text-wrap: balance; }
+
+  /* email comparison card */
+  .cmp-card { background: var(--card); border: 1px solid rgba(39,34,26,0.12); border-radius: 22px; padding: 22px 20px; }
+  .cmp-card h3 { font-size: 22px; line-height: 1.15; margin-bottom: 6px; }
+  .cmp-card > p { font-size: 15px; line-height: 1.45; color: rgba(39,34,26,0.7); margin-bottom: 14px; }
+  .cmp-card .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cmp-card input { flex: 1 1 200px; min-width: 0; padding: 14px 15px; border: 1.5px solid rgba(39,34,26,0.12); border-radius: 10px; font: 15px 'Archivo', sans-serif; color: #27221A; background: var(--surface); outline: none; }
+  .cmp-card input:focus { border-color: var(--accent); }
+  .cmp-card button { flex: 1 1 100%; background: var(--accent); color: var(--cream); font: 600 16px 'Archivo', sans-serif; border: 0; border-radius: 11px; padding: 15px 20px; cursor: pointer; }
+  .cmp-card.secondary button { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .cmp-card .error { display: none; margin-top: 8px; font-size: 13px; color: #a83c2e; font-weight: 600; }
+  .cmp-card .small { margin-top: 10px; font-size: 12px; line-height: 1.4; color: rgba(39,34,26,0.55); }
+  .cmp-card .small a { color: inherit; }
+  .cmp-card .done { display: none; font-size: 17px; font-weight: 600; color: var(--accent); }
+  .cmp-card.sent form, .cmp-card.sent > p { display: none; }
+  .cmp-card.sent .done { display: block; }
+  .consult-link { display: block; width: 100%; margin-top: 14px; padding: 12px; background: none; border: 0; font: 600 15px 'Archivo', sans-serif; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: center; }
+  .geo-pill { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; background: rgba(5,64,58,0.1); font-size: 13px; font-weight: 600; color: var(--accent); }
+  .geo-pill img { width: 18px; height: 13px; border-radius: 2px; }
+
+  /* compare the three types */
+  .types { display: flex; flex-direction: column; gap: 10px; }
+  .type { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 12px; background: var(--card); border: 1.5px solid rgba(39,34,26,0.12); border-radius: 16px; }
+  .type img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; }
+  .type h3 { font-size: 18px; line-height: 1.15; margin-bottom: 5px; }
+  .type ul { margin: 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.4; color: rgba(39,34,26,0.75); }
+  .type.match { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .type .tag { display: none; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--cream); font: 600 11px/1.5 'Archivo Narrow', sans-serif; letter-spacing: .05em; text-transform: uppercase; vertical-align: 2px; white-space: nowrap; }
+  .type.match .tag { display: inline-block; }
+
+  /* head outside story */
+  .story { background: var(--dark); color: #FCF6EC; border-radius: 20px; overflow: hidden; }
+  .story img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .story div { padding: 20px 20px 24px; }
+  .story h2 { font-size: clamp(22px, 5.8vw, 28px); line-height: 1.1; margin-bottom: 10px; color: #FCF6EC; }
+  .story p { font-size: 16px; line-height: 1.5; color: rgba(252,246,236,.85); }
+
+  .r-links { display: flex; flex-direction: column; gap: 10px; }
+  .r-links a { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border: 1.5px solid var(--accent); border-radius: 11px; font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: none; text-align: center; }
+  .r-links a.solid { background: var(--accent); color: var(--cream); }
+  .retake { display: block; margin: 18px auto 0; background: none; border: 0; padding: 8px; font: 500 14px 'Archivo', sans-serif; color: rgba(39,34,26,0.6); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .safety { margin-top: 28px; font-size: 12.5px; line-height: 1.5; color: rgba(39,34,26,0.6); }
+  .q-foot { background: var(--dark); color: rgba(252,246,236,.7); text-align: center; padding: 22px 16px 28px; font-size: 13px; line-height: 1.7; }
+  .q-foot a { color: rgba(252,246,236,.8); }
+
+  /* consultation form: same styles as the offer page */
+  .lead-form-card { background: var(--card); border: 1px solid rgba(39,34,26,0.12); border-radius: 22px; padding: clamp(26px,3vw,36px); box-shadow: 0 24px 60px rgba(39,34,26,0.08); scroll-margin-top: 78px; }
+  .lead-form-card .eyebrow { margin-bottom: 6px; }
+  .lead-form-card h2, .lead-form-card h3 { font-size: 26px; margin: 0 0 8px; }
+  .lead-form-card .sub { font-size: 15px; line-height: 1.45; color: var(--ink); margin: 0 0 22px; padding: 12px 14px 12px 16px; background: rgb(251,241,223); border-left: 3px solid rgb(210,148,45); border-radius: 10px; font-weight: 500; }
+  .lead-form-card .sub strong { font-weight: 800; color: var(--accent); }
+  form.lead-form { display: flex; flex-direction: column; gap: 14px; }
+  form.lead-form label { display: block; font-size: 13px; font-weight: 600; color: rgba(39,34,26,0.6); margin-bottom: 6px; }
+  form.lead-form input { width: 100%; padding: 14px 15px; border: 1.5px solid rgba(39,34,26,0.12); border-radius: 10px; font-family: 'Archivo', sans-serif; font-size: 15px; color: #27221A; background: var(--card); outline: none; box-sizing: border-box; }
+  form.lead-form input:focus { border-color: var(--accent); }
+  form.lead-form select { width: 100%; padding: 14px 15px; border: 1.5px solid rgba(39,34,26,0.12); border-radius: 10px; font-family: 'Archivo', sans-serif; font-size: 15px; color: #27221A; background: var(--card); outline: none; box-sizing: border-box; }
+  form.lead-form select:focus { border-color: var(--accent); }
+  .phone-group { display: flex; gap: 8px; align-items: center; }
+  .phone-group .code-dd { position: relative; flex: none; width: 108px; }
+  .phone-group .code-dd .dd-toggle { width: 100%; display: flex; align-items: center; gap: 8px; padding: 14px 10px; border: 1.5px solid rgba(39,34,26,0.12); border-radius: 10px; background: var(--card); font-family: 'Archivo', sans-serif; font-size: 14px; color: #27221A; cursor: pointer; }
+  .phone-group .code-dd .dd-toggle:focus { border-color: var(--accent); outline: none; }
+  .phone-group .code-dd .dd-toggle img { width: 20px; height: 14px; border-radius: 2px; flex: none; }
+  .phone-group .code-dd .dd-toggle .dd-arrow { margin-left: auto; font-size: 10px; opacity: .5; }
+  .phone-group .code-dd .dd-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; width: 300px; max-height: 320px; overflow: hidden; background: var(--card); border: 1.5px solid rgba(39,34,26,0.15); border-radius: 12px; box-shadow: 0 14px 30px rgba(20,17,12,.18); z-index: 30; display: none; flex-direction: column; }
+  .phone-group .code-dd.open .dd-menu { display: flex; }
+  .phone-group .code-dd .dd-search-wrap { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid rgba(39,34,26,0.1); flex: none; }
+  .phone-group .code-dd .dd-search-wrap svg { flex: none; opacity: .45; }
+  .phone-group .code-dd .dd-search { border: none; background: none; font-family: 'Archivo', sans-serif; font-size: 14px; color: #27221A; width: 100%; outline: none; }
+  .phone-group .code-dd .dd-list { overflow-y: auto; padding: 6px; }
+  .phone-group .code-dd .dd-option { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 7px; cursor: pointer; font-size: 14px; color: #27221A; }
+  .phone-group .code-dd .dd-option img { width: 22px; height: 16px; border-radius: 2px; flex: none; object-fit: cover; }
+  .phone-group .code-dd .dd-option .dd-name { flex: 1; }
+  .phone-group .code-dd .dd-option .dd-dial { color: rgba(39,34,26,0.5); font-size: 13px; }
+  .phone-group .code-dd .dd-option:hover { background: rgba(5,64,58,0.1); }
+  .phone-group input { flex: 1; min-width: 0; }
+  form.lead-form .error { font-size: 13px; color: #a83c2e; font-weight: 600; display: none; }
+  form.lead-form .submit-btn { width: 100%; background: var(--accent); color: var(--cream); font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .2px; border: none; border-radius: 11px; padding: 16px 24px; cursor: pointer; margin-top: 6px; }
+  form.lead-form .submit-btn:hover { background: var(--accent-dark); }
+  .lead-perk { margin-top: 20px; padding: 14px 16px; background: rgba(5,64,58,0.12); border-radius: 11px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .lead-success { display: none; text-align: center; padding: 20px 0; }
+  .lead-success .check { width: 60px; height: 60px; margin: 0 auto 20px; border-radius: 50%; background: #27221A; color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .lead-success h3 { text-wrap: balance; }
+  .lead-success p { font-size: 15.5px; line-height: 1.55; color: rgba(39,34,26,0.6); max-width: 36ch; margin: 0 auto; }
+  .lead-form-card.submitted .lead-form-body { display: none; }
+  .lead-form-card.submitted .lead-success { display: block; }
+
+
+  /* CONSULTATION FORM */
+  .lead-form-card .terms { font-size: 14.5px; line-height: 1.45; color: var(--ink); margin: 0 0 20px; padding: 12px 14px 12px 16px; background: rgb(251,241,223); border-left: 3px solid rgb(210,148,45); border-radius: 10px; font-weight: 500; }
+  .lead-form-card .terms .price { display: block; font-size: 21px; font-weight: 700; color: var(--accent); line-height: 1.3; }
+  .lead-form-card .terms .included { display: block; font-size: clamp(13px, 3.6vw, 15px); font-weight: 500; color: var(--accent-dark); margin-bottom: 6px; text-wrap: balance; }
+  .form-person { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
+  .form-person img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--surface); box-shadow: 0 0 0 1px rgba(39,34,26,0.15); }
+  .lead-form-card .form-person h2, .lead-form-card .form-person h3 { font-size: 24px; line-height: 1.15; margin: 0 0 5px; }
+  .form-person p { font-size: 14px; line-height: 1.4; color: rgba(39,34,26,0.7); }
+  .form-person p strong { color: var(--ink); font-weight: 600; }
+  .form-note { margin-top: 14px; text-align: center; font-size: 13px; font-weight: 700; color: var(--accent-dark); line-height: 1.35; }
+  .form-note .reserve { display: block; margin-top: 5px; font-weight: 600; text-wrap: balance; }
+  .form-consent { margin-top: 8px; font-size: 12px; line-height: 1.4; color: rgba(39,34,26,0.55); text-align: center; }
+  .form-consent a { color: inherit; text-decoration: underline; }
+  .lead-success p strong { color: var(--ink); }
+  .lead-success .see-more { display: block; margin: 20px auto 0; padding: 16px 18px; max-width: 340px; background: rgb(251,241,223); border: 1px solid rgb(210,148,45); border-radius: 12px; font-size: 15px; line-height: 1.45; color: var(--ink); text-decoration: none; text-wrap: balance; }
+  .lead-success .see-more strong { display: block; font-size: 18px; margin-bottom: 2px; color: var(--accent); }
+  .lead-success .see-more .arrow { display: block; margin-top: 4px; font-size: 24px; line-height: 1; color: var(--accent); }
+  .lead-form-card { padding: 22px 20px; }
+  @media (min-width: 700px) {
+    .q-wrap { padding-top: 36px; }
+    .lead-form-card, .cmp-card { padding: 30px; }
+    .type { grid-template-columns: 120px 1fr; }
+    .type img { width: 120px; height: 120px; }
+  }
+</style>
+</head>
+<body>
+<header class="q-header"><a id="home-link" href="./" aria-label="Fitosauna"><svg style="height:16px;width:auto;display:block" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 357 47"> <g id="surface1"> <path style=" stroke:none;fill-rule:nonzero;fill:currentColor;" d="M 356.75 46.019531 L 349.058594 46.019531 L 334.800781 11.945312 L 320.710938 46.019531 L 318.335938 46.019531 L 337.265625 0.304688 Z M 308.675781 34.3125 L 308.675781 0.636719 L 310.875 0.636719 L 310.875 46.34375 L 279.230469 12.3125 L 279.230469 46.019531 L 277.03125 46.019531 L 277.03125 0.316406 Z M 240.121094 0.636719 L 240.121094 32.359375 C 240.121094 34.777344 240.957031 36.90625 242.550781 38.496094 C 244.519531 40.457031 247.484375 41.511719 250.816406 41.480469 C 253.4375 41.476562 256.101562 40.789062 258.117188 39.300781 C 260.152344 37.800781 261.511719 35.5 261.511719 32.359375 L 261.511719 0.636719 L 263.71875 0.636719 L 263.71875 32.84375 C 263.71875 37.0625 262.210938 40.5 259.5625 42.890625 C 256.90625 45.28125 253.066406 46.65625 248.347656 46.65625 C 243.792969 46.65625 239.996094 45.253906 237.324219 42.84375 C 234.742188 40.511719 233.183594 37.207031 233.023438 33.234375 L 233.011719 32.847656 L 233.011719 0.636719 Z M 225.796875 46.019531 L 218.105469 46.019531 L 203.847656 11.945312 L 189.757812 46.019531 L 187.382812 46.019531 L 206.308594 0.304688 Z M 145.761719 9.371094 C 146.675781 4.804688 151.929688 0 161.910156 0 C 167.664062 0 172.296875 1.25 176.960938 4.058594 L 177.152344 4.171875 L 176.078125 6.011719 L 175.882812 5.898438 L 175.601562 5.730469 C 172.621094 4.011719 167.960938 2.042969 162.226562 2.042969 C 161.285156 2.042969 159.234375 2.128906 157.210938 2.78125 C 155.191406 3.433594 153.113281 4.675781 152.261719 7.046875 C 151.671875 8.65625 151.941406 10.277344 152.910156 11.699219 C 153.867188 13.109375 155.507812 14.3125 157.660156 15.167969 L 157.664062 15.167969 L 169.425781 19.652344 C 176.148438 22.210938 178.863281 25.976562 179.964844 28.636719 C 181.140625 31.472656 181.09375 34.585938 179.835938 37.40625 L 179.835938 37.410156 L 179.832031 37.414062 C 177.976562 41.828125 172.535156 46.65625 162.753906 46.65625 C 155.777344 46.65625 148.976562 43.507812 145.417969 38.6875 L 145.289062 38.515625 L 146.933594 37.132812 L 147.078125 37.3125 L 147.253906 37.523438 C 150.972656 41.925781 156.609375 44.433594 162.753906 44.433594 C 169.125 44.433594 172.703125 41.320312 173.886719 38.292969 C 174.648438 36.355469 174.597656 34.21875 173.75 32.285156 C 172.605469 29.671875 170.1875 27.628906 166.828125 26.328125 L 166.824219 26.328125 L 154.789062 21.8125 C 150.816406 20.253906 148.378906 18.121094 147.023438 15.902344 C 145.667969 13.683594 145.382812 11.355469 145.761719 9.371094 Z M 98.679688 6.855469 C 107.710938 -2.199219 122.40625 -2.148438 131.507812 6.972656 C 140.605469 16.097656 140.652344 30.832031 131.625 39.886719 C 122.59375 48.941406 107.894531 48.894531 98.796875 39.769531 C 89.699219 30.648438 89.648438 15.910156 98.679688 6.855469 Z M 100.355469 8.539062 C 97.199219 11.707031 96.027344 16.226562 96.648438 20.9375 C 97.269531 25.648438 99.675781 30.574219 103.707031 34.617188 C 107.734375 38.65625 112.648438 41.070312 117.347656 41.691406 C 122.046875 42.3125 126.554688 41.140625 129.714844 37.972656 C 132.871094 34.808594 134.042969 30.285156 133.421875 25.574219 C 132.804688 20.863281 130.394531 15.9375 126.363281 11.894531 C 122.335938 7.855469 117.421875 5.441406 112.722656 4.820312 C 108.023438 4.199219 103.515625 5.371094 100.355469 8.539062 Z M 104.09375 12.285156 C 106.289062 10.082031 109.851562 10.082031 112.046875 12.285156 C 114.246094 14.488281 114.246094 18.058594 112.046875 20.261719 C 109.851562 22.464844 106.289062 22.460938 104.09375 20.261719 C 101.898438 18.058594 101.898438 14.488281 104.09375 12.285156 Z M 89.40625 0.636719 L 89.40625 2.808594 L 75.589844 2.808594 L 75.589844 46.019531 L 68.554688 46.019531 L 68.554688 2.808594 L 54.738281 2.808594 L 54.738281 0.636719 Z M 45.1875 0.636719 L 45.1875 46.019531 L 38.1875 46.019531 L 38.1875 0.636719 Z M 29.902344 0.636719 L 29.902344 2.808594 L 7.035156 2.808594 L 7.035156 19.472656 L 27.023438 19.472656 L 27.023438 21.679688 L 7.035156 21.679688 L 7.035156 46.019531 L 0 46.019531 L 0 0.636719 Z M 29.902344 0.636719 "></path> </g> </svg></a></header>
+
+<main class="q-wrap">
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="q-progress">
+      <span class="label" id="q-label">Question 1 of 4</span>
+      <span class="bar"><i id="q-bar"></i></span>
+      <button type="button" class="q-back" id="q-back" hidden onclick="goBack()">Back</button>
+    </div>
+    <div class="q-intro" id="q-intro">
+      <h1>Which sauna type suits you best?</h1>
+      <p>Steam, infrared or dry? 4 quick questions, under a minute.</p>
+    </div>
+    <div class="q-step" id="q-step"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" hidden>
+    <div class="r-head">
+      <div class="r-eyebrow">Your result</div>
+      <h1 id="r-title"></h1>
+    </div>
+    <div class="r-photo"><img id="r-img" src="" alt="" width="480" height="300"></div>
+    <p class="r-text" id="r-text"></p>
+    <ul class="r-reasons" id="r-reasons"></ul>
+    <p class="r-end">Choose the type you'll use most often.</p>
+
+    <div class="r-block" id="cta-area">
+
+      <!-- consultation form (same form as the offer page) -->
+      <div id="consult-box">
+        <div class="lead-form-card" id="lead-form-quiz">
+          <div class="lead-form-body">
+            <div class="geo-pill"><img id="pill-flag" src="https://flagcdn.com/24x18/eu.png" alt=""><span id="pill-text">Free EU Shipping</span></div>
+            <div class="form-person">
+              <img src="assets/david-lynch.jpg" alt="David Lynch" width="68" height="68">
+              <div>
+                <h3>Get a consultation by phone</h3>
+                <p><strong>David Lynch</strong> calls you for about 10 minutes to explain how our steam sauna works and answer your questions.</p>
+              </div>
+            </div>
+            <form class="lead-form" onsubmit="submitLead(event, this)" novalidate>
+              <div>
+                <label for="name-q">First name</label>
+                <input type="text" id="name-q" name="name" placeholder="Your first name" autocomplete="given-name">
+              </div>
+              <div>
+                <label for="phone-q">Mobile number</label>
+                <div class="phone-group">
+                  <div class="code-dd" id="dd-q">
+                    <button type="button" class="dd-toggle" onclick="toggleCodeDropdown('dd-q')" aria-label="Country code">
+                      <img id="flag-q" src="https://flagcdn.com/24x18/ie.png" alt="">
+                      <span class="dd-code">+353</span>
+                      <span class="dd-arrow">&#9662;</span>
+                    </button>
+                    <div class="dd-menu">
+                      <div class="dd-search-wrap">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" class="dd-search" placeholder="Search" oninput="filterCodeList('dd-q', this.value)">
+                      </div>
+                      <div class="dd-list" id="dd-q-list"></div>
+                    </div>
+                    <input type="hidden" id="code-q" name="phone-code" value="+353">
+                  </div>
+                  <input type="tel" id="phone-q" name="phone" placeholder="Your mobile number" inputmode="tel" autocomplete="tel-national">
+                </div>
+              </div>
+              <div>
+                <label for="email-q">Email</label>
+                <input type="email" id="email-q" name="email" placeholder="your@email.com" autocomplete="email">
+              </div>
+              <div class="error"></div>
+              <button type="submit" class="submit-btn">Get a Consultation</button>
+              <div class="form-note">No payment now. No obligation.<span class="reserve">Free delivery and steam generator reserved for <span class="days-hl">10 days</span>.</span></div>
+              <div class="form-consent">By sending this form you agree that Fitosauna may contact you about this enquiry by phone/WhatsApp/email. You can opt out anytime. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
+            </form>
+            <div class="lead-perk">30-day money-back &middot; 5-year warranty &middot; 1,000+ customers</div>
+          </div>
+          <div class="lead-success">
+            <div class="check">&#10003;</div>
+            <h3>Thank you<span class="lead-firstname-wrap">, <span class="lead-firstname"></span></span>.</h3>
+            <p style="margin-top:14px"><strong>Your offer is reserved until <span class="offer-until"></span>.</strong></p>
+            <a class="see-more" href="https://fitosauna.com/" target="_blank" rel="noopener"><strong>Want to learn more?</strong>Visit fitosauna.com while you wait for the call<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="see-room" href="https://fitosauna.com/3d/" target="_blank" rel="noopener">See the sauna in your room &rarr;</a>
+            <p style="margin-top:6px;font-size:13px">No payment and no obligation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- email me the comparison -->
+      <div id="cmp-box" style="margin-top:14px">
+        <div class="cmp-card" id="cmp-card">
+          <h3>Want the detailed comparison?</h3>
+          <p>Steam, infrared and dry saunas side by side, sent to your inbox.</p>
+          <form onsubmit="submitCompare(event, this)" novalidate>
+            <div class="row">
+              <input type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Email">
+              <button type="submit">Email me the detailed comparison</button>
+            </div>
+            <div class="error"></div>
+            <div class="small">We'll email you the comparison. You can unsubscribe at any time. <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
+          </form>
+          <div class="done">Sent. Check your inbox.</div>
+        </div>
+        <button type="button" class="consult-link" id="consult-link" hidden onclick="showConsult()">Or get a phone consultation about our steam sauna</button>
+      </div>
+    </div>
+
+    <div class="r-block">
+      <h2>How the three types compare</h2>
+      <div class="types">
+        <div class="type" data-type="steam">
+          <img src="assets/quiz-steam.webp" alt="A man sitting in a wooden steam sauna with his head outside" loading="lazy" width="120" height="120">
+          <div><h3>Our steam sauna<span class="tag">Your match</span></h3>
+            <ul><li>Warm, moist air, 40-45°C</li><li>Your head stays outside</li><li>One person at a time, less than 1&nbsp;m²</li></ul></div>
+        </div>
+        <div class="type" data-type="infrared">
+          <img src="assets/quiz-infrared.webp" alt="Inside an infrared sauna cabin with glowing heater panels" loading="lazy" width="120" height="120">
+          <div><h3>Infrared sauna<span class="tag">Your match</span></h3>
+            <ul><li>Mild, dry warmth</li><li>Your head is inside</li><li>Home use, one person at a time</li></ul></div>
+        </div>
+        <div class="type" data-type="dry">
+          <img src="assets/quiz-dry.webp" alt="Inside a traditional dry sauna with wooden benches and a stone stove" loading="lazy" width="120" height="120">
+          <div><h3>Traditional dry sauna<span class="tag">Your match</span></h3>
+            <ul><li>Very hot, dry air</li><li>Your head is inside</li><li>Best shared, with whisking and company</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="r-block">
+      <div class="story">
+        <img src="assets/quiz-relax.webp" alt="A man relaxing at home in a steam sauna with his head out" loading="lazy" width="480" height="300">
+        <div>
+          <h2>Why the head stays outside</h2>
+          <p>It isn't our invention. Ayurvedic medicine has used steam this way for centuries, to protect the head from strong heat. Your body gets more benefit of the heat, while your head stays cool and fresh.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="r-block r-links">
+      <a class="solid" id="offer-link" href="./">See prices and the full offer</a>
+      <a href="https://fitosauna.com/3d/" target="_blank" rel="noopener" onclick="track('quiz_ar_click')">See our Round sauna in your room</a>
+    </div>
+    <button type="button" class="retake" onclick="restart()">Take the quiz again</button>
+
+    <p class="safety">Steam isn't for everyone. If you are pregnant, have a heart condition, high or low blood pressure, diabetes or any other medical condition, ask your doctor first. Don't use the sauna after alcohol, on a full or very empty stomach, or when you feel unwell. Drink water before and after.</p>
+  </section>
+</main>
+
+<footer class="q-foot">
+  Handcrafted in Latvia &middot; SIA FITOSAUNA<br>
+  <a href="https://fitosauna.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a> &middot; <a href="https://fitosauna.com/terms-and-conditions/" target="_blank" rel="noopener">Terms</a>
+</footer>
+
+<script>
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function track(event, data) { window.dataLayer = window.dataLayer || []; var o = { event: event, lp_country: GEO }; for (var k in (data || {})) o[k] = data[k]; dataLayer.push(o); }
+
+// ---- Location: ?geo=nl|ie|eu in the ad URL  >  saved choice  >  visitor IP  >  EU wording ----
+var GEO_TEXT = {
+  eu: { pill: 'Free EU Shipping', flag: 'eu' },
+  nl: { pill: 'Free Delivery in the Netherlands', flag: 'nl' },
+  ie: { pill: 'Free Delivery in Ireland', flag: 'ie' }
+};
+var GEO = 'eu', GEO_FORCED = '';
+(function () {
+  var g = '';
+  try { g = (new URLSearchParams(window.location.search).get('geo') || '').toLowerCase(); } catch (e) {}
+  if (GEO_TEXT[g]) GEO_FORCED = g;
+  if (!GEO_TEXT[g]) { try { g = sessionStorage.getItem('fs_geo') || ''; } catch (e) {} }
+  if (GEO_TEXT[g]) GEO = g;
+})();
+function applyGeo() {
+  var t = GEO_TEXT[GEO];
+  document.getElementById('pill-text').textContent = t.pill;
+  document.getElementById('pill-flag').src = 'https://flagcdn.com/24x18/' + t.flag + '.png';
+  ['home-link', 'offer-link'].forEach(function (id) { document.getElementById(id).href = './?geo=' + GEO; });
+}
+function setGeo(code) {
+  if (!GEO_TEXT[code]) code = 'eu';
+  GEO = code;
+  try { sessionStorage.setItem('fs_geo', code); } catch (e) {}
+  applyGeo();
+}
+
+// ---- Questions ----
+var QUIZ = [
+  { prop: 'Quiz heat', q: 'What kind of heat do you like best?', why: 'The air is the biggest difference between sauna types.', a: [
+    { v: 'steam', t: 'Warm, moist steam, like a steam room', img: 'quiz-steam', alt: 'A man in a wooden steam sauna with steam rising', pts: { steam: 2 },
+      fact: 'In our steam sauna your head stays outside, in room air, so breathing stays easy.' },
+    { v: 'dry', t: 'Very hot, dry air, like a Finnish sauna', img: 'quiz-dry', alt: 'Inside a traditional dry sauna with a stone stove', pts: { dry: 2 },
+      fact: 'A dry sauna runs very hot. Our steam sauna works differently: most people like 40-45°C, and at close to 100% humidity it feels much warmer than it sounds.' },
+    { v: 'infrared', t: 'Mild, dry warmth, like an infrared cabin', img: 'quiz-infrared', alt: 'Inside an infrared cabin with glowing heater panels', pts: { infrared: 2 },
+      fact: 'Infrared warms you with dry heat from panels. Steam warms you with moist air, and skin feels soft after it.' },
+    { v: 'unsure', t: 'Not sure / open to all', pts: {},
+      fact: 'The three types differ mostly in the air: very hot and dry, mild and dry, or warm and moist.' }
+  ] },
+  { prop: 'Quiz put off', q: "What puts you off the saunas you've seen or tried?", why: 'So the result avoids what you don\'t like.', a: [
+    { v: 'bulky', t: 'They look too bulky', pts: { steam: 1 },
+      fact: 'Our steam sauna takes up less than 1\u00a0m² and plugs into a standard socket.' },
+    { v: 'too hot', t: 'Too hot, my head gets heavy', pts: { steam: 1 },
+      fact: 'In our steam sauna your head stays outside. Ayurvedic medicine has used steam this way for centuries, to protect the head from strong heat.' },
+    { v: 'plastic', t: "They're plastic, toxic and look cheap", pts: {},
+      fact: 'Our steam sauna is handcrafted in Latvia from thermo wood and stainless steel.' },
+    { v: 'nothing', t: 'Nothing / not sure', pts: {},
+      fact: 'In our steam sauna you set the temperature yourself, up to 70°C. Most people like 40-45°C.' }
+  ] },
+  { prop: 'Quiz who', q: 'Who would use it?', why: 'Some saunas are made for one person, others for a group.', a: [
+    { v: 'one at a time', t: 'Me and my family, one at a time', img: 'quiz-one', alt: 'A woman opening the lid of a wooden steam sauna at home', pts: { steam: 1, infrared: 1 },
+      fact: 'Our steam sauna is made for one person at a time and heats up in less than 15 minutes.' },
+    { v: 'together', t: 'Friends or family, together', img: 'quiz-group', alt: 'A large wooden sauna with long benches and towels laid out', pts: { dry: 1 },
+      fact: 'A sauna for a group needs a room of its own. A traditional dry sauna is the type built for sharing.' },
+    { v: 'unsure', t: 'Not sure', pts: {},
+      fact: 'A compact home sauna is used one person at a time. A sauna for a group needs a room of its own.' }
+  ] },
+  { prop: 'Quiz goal', q: 'What do you want most from a sauna?', why: 'Each type is good at something different.', a: [
+    { v: 'relax and sleep', t: 'To relax and sleep better', img: 'quiz-relax', alt: 'A calm bedroom with a steam sauna in use', pts: { steam: 1 },
+      fact: 'Steam may help you sleep better. A 12-week study found that regular steam sauna sessions improved sleep quality and lowered the stress hormone cortisol in middle-aged men.', src: 'Source: Fatahi et al., 2023' },
+    { v: 'training recovery', t: 'To recover after intense training', img: 'quiz-training', alt: 'Running shoes, a towel and a water bottle on a bench', pts: { infrared: 1 },
+      fact: 'Many people choose infrared for after training. Warm, moist heat may also help ease stiffness.' },
+    { v: 'whisking and friends', t: 'Sauna whisking with leafy branches and socialising with friends', img: 'quiz-whisk', alt: 'Birch leaf whisks in a wooden bucket on a sauna bench', pts: { dry: 1 },
+      fact: 'Whisking needs a traditional sauna with room to move. A compact home sauna can\'t offer that.' },
+    { v: 'unsure', t: 'Not sure / open to all', pts: {},
+      fact: 'A session in our steam sauna takes 20 minutes.' }
+  ] }
+];
+var RESULTS = {
+  steam: { label: 'steam', title: 'Steam suits you best', img: 'quiz-steam', alt: 'A man sitting in a wooden steam sauna with his head outside',
+    text: 'You like moist warmth and want something that fits your home and your evening. A compact steam sauna takes up less than 1\u00a0m² and heats up in less than 15 minutes. Your head stays outside, in room air.' },
+  dry: { label: 'dry', title: 'A traditional dry sauna suits you best', img: 'quiz-dry', alt: 'Inside a traditional dry sauna with wooden benches and a stone stove',
+    text: "You like very hot, dry air and sharing the sauna with others, with whisking and good company. If you'd also like something compact for home, our steam sauna takes up less than 1\u00a0m², and you set the temperature yourself, up to 70°C." },
+  infrared: { label: 'infrared', title: 'An infrared sauna suits you best', img: 'quiz-infrared', alt: 'Inside an infrared sauna cabin with glowing heater panels',
+    text: "You like mild, dry warmth, and recovery after intense training matters most to you. If you're curious how moist steam feels, our steam sauna comes with a 30-day money-back guarantee." },
+  both: { label: 'steam or infrared', title: 'Steam or infrared could both suit you', img: 'quiz-one', alt: 'A woman opening the lid of a wooden steam sauna at home',
+    text: 'Both are made for home use, one person at a time. The difference is the air: moist steam with your head outside, or dry warmth with your head inside.' },
+  'new': { label: 'new to saunas', title: "You're new to saunas", img: 'quiz-relax', alt: 'A calm bedroom with a steam sauna in use',
+    text: 'Here is how the three differ. Dry sauna: very hot, dry air, best shared. Infrared: mild, dry warmth. Steam: moist warmth with your head outside, in less than 1\u00a0m².' }
+};
+// reason shown under the result when the answer matches the winning type: [question index, answer value, text]
+var REASONS = {
+  steam: [[0, 'steam', 'You like warm, moist steam.'], [1, 'bulky', "It takes up less than 1\u00a0m², so it doesn't look bulky."], [1, 'too hot', 'Your head stays outside, so it stays cool.'],
+          [1, 'plastic', "It's made of thermo wood and stainless steel, not plastic."], [2, 'one at a time', "It's made for one person at a time."], [3, 'relax and sleep', 'Steam may help you relax and sleep better.']],
+  dry: [[0, 'dry', 'You like very hot, dry air.'], [2, 'together', 'You want to share it with others.'], [3, 'whisking and friends', 'You want sauna whisking and company.']],
+  infrared: [[0, 'infrared', 'You like mild, dry warmth.'], [2, 'one at a time', "It's used one person at a time."], [3, 'training recovery', 'Recovery after intense training matters most to you.']]
+};
+
+var step = 0, answers = [null, null, null, null], started = false, resultKey = '';
+
+function renderStep() {
+  var Q = QUIZ[step], sel = answers[step];
+  var hasImg = Q.a.some(function (a) { return a.img; });
+  document.getElementById('q-label').textContent = 'Question ' + (step + 1) + ' of ' + QUIZ.length;
+  document.getElementById('q-bar').style.width = Math.round((step + (sel !== null ? 1 : 0)) / QUIZ.length * 100) + '%';
+  document.getElementById('q-back').hidden = step === 0;
+  document.getElementById('q-intro').hidden = step !== 0;
+  var html = '<h2 class="q-question">' + esc(Q.q) + '</h2><p class="q-why">' + esc(Q.why) + '</p>' +
+    '<div class="q-answers' + (hasImg ? '' : ' text') + (sel !== null ? ' answered' : '') + '" role="group" aria-label="' + esc(Q.q) + '">';
+  Q.a.forEach(function (a, i) {
+    html += '<button type="button" class="ans' + (a.img ? '' : ' no-img') + (sel === i ? ' sel' : '') + '" aria-pressed="' + (sel === i) + '" onclick="pick(' + i + ')">' +
+      (a.img ? '<img src="assets/' + a.img + '.webp" alt="' + esc(a.alt) + '" width="480" height="360"' + (step === 0 ? '' : ' loading="lazy"') + '>' : '') +
+      '<span class="t">' + esc(a.t) + '</span></button>';
+  });
+  html += '</div>';
+  if (sel !== null) {
+    var a = Q.a[sel];
+    html += '<div class="q-fact" id="q-fact"><div class="k">Good to know</div><p>' + esc(a.fact) + '</p>' + (a.src ? '<div class="src">' + esc(a.src) + '</div>' : '') + '</div>' +
+      '<button type="button" class="q-next" id="q-next" onclick="next()">' + (step === QUIZ.length - 1 ? 'See my result' : 'Next question') + '</button>';
+  }
+  document.getElementById('q-step').innerHTML = html;
+}
+function pick(i) {
+  if (!started) { started = true; track('quiz_start'); }
+  answers[step] = i;
+  track('quiz_answer', { quiz_question: step + 1, quiz_answer: QUIZ[step].a[i].v });
+  renderStep();
+  var nx = document.getElementById('q-next');
+  if (nx) {
+    var r = nx.getBoundingClientRect();
+    if (r.bottom > window.innerHeight - 8) window.scrollBy({ top: r.bottom - window.innerHeight + 16, behavior: 'smooth' });
+  }
+}
+function next() {
+  if (answers[step] === null) return;
+  if (step < QUIZ.length - 1) { step++; renderStep(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else showResult();
+}
+function goBack() { if (step > 0) { step--; renderStep(); window.scrollTo({ top: 0 }); } }
+
+function answerVal(qi) { return answers[qi] === null ? '' : QUIZ[qi].a[answers[qi]].v; }
+function computeResult() {
+  var s = { steam: 0, dry: 0, infrared: 0 };
+  answers.forEach(function (ai, qi) { var p = QUIZ[qi].a[ai].pts; for (var k in p) s[k] += p[k]; });
+  var max = Math.max(s.steam, s.dry, s.infrared);
+  var top = ['steam', 'dry', 'infrared'].filter(function (k) { return s[k] === max; });
+  if (top.length === 1) return top[0];
+  // tie: the heat answer decides, then the goal answer
+  var deciders = [0, 3];
+  for (var i = 0; i < deciders.length; i++) {
+    var p = QUIZ[deciders[i]].a[answers[deciders[i]]].pts;
+    var hit = top.filter(function (k) { return p[k]; });
+    if (hit.length === 1) return hit[0];
+  }
+  if (top.length === 2 && top.indexOf('steam') !== -1 && top.indexOf('infrared') !== -1) return 'both';
+  return 'new';
+}
+function showResult() {
+  resultKey = computeResult();
+  var R = RESULTS[resultKey];
+  document.getElementById('r-title').textContent = R.title;
+  document.getElementById('r-text').textContent = R.text;
+  var img = document.getElementById('r-img'); img.src = 'assets/' + R.img + '.webp'; img.alt = R.alt;
+  var types = resultKey === 'both' ? ['steam', 'infrared'] : (REASONS[resultKey] ? [resultKey] : []);
+  var list = [];
+  types.forEach(function (t) { REASONS[t].forEach(function (r) { if (answerVal(r[0]) === r[1] && list.length < 3) list.push(r[2]); }); });
+  var ul = document.getElementById('r-reasons');
+  ul.innerHTML = list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+  ul.hidden = !list.length;
+  document.querySelectorAll('.type').forEach(function (el) { el.classList.toggle('match', types.indexOf(el.dataset.type) !== -1); });
+  // steam, tie and newcomers: the consultation comes first. Dry and infrared: the emailed comparison comes first.
+  var emailFirst = resultKey === 'dry' || resultKey === 'infrared';
+  var area = document.getElementById('cta-area'), consult = document.getElementById('consult-box'), cmp = document.getElementById('cmp-box');
+  if (emailFirst) { area.insertBefore(cmp, consult); cmp.style.marginTop = '0'; consult.style.marginTop = '14px'; }
+  else { area.insertBefore(consult, cmp); cmp.style.marginTop = '14px'; consult.style.marginTop = '0'; }
+  consult.hidden = emailFirst;
+  document.getElementById('consult-link').hidden = !emailFirst;
+  document.getElementById('cmp-card').classList.toggle('secondary', !emailFirst);
+  document.getElementById('quiz').hidden = true;
+  document.getElementById('result').hidden = false;
+  window.scrollTo({ top: 0 });
+  track('quiz_complete', { quiz_result: R.label });
+}
+function showConsult() {
+  var c = document.getElementById('consult-box');
+  c.hidden = false;
+  document.getElementById('consult-link').hidden = true;
+  c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function restart() {
+  step = 0; answers = [null, null, null, null];
+  document.getElementById('result').hidden = true;
+  document.getElementById('quiz').hidden = false;
+  renderStep();
+  window.scrollTo({ top: 0 });
+}
+function quizProps() {
+  var o = { 'Quiz result': RESULTS[resultKey] ? RESULTS[resultKey].label : '' };
+  QUIZ.forEach(function (Q, qi) { o[Q.prop] = answerVal(qi); });
+  return o;
+}
+
+// ---- Phone country-code dropdown (same as the offer page) ----
+function renderCodeOption(c) {
+  return '<div class="dd-option" onclick="selectCountryCode(this)" data-iso="' + c.iso + '" data-code="' + c.code + '"><img loading="lazy" src="https://flagcdn.com/24x18/' + c.iso + '.png" alt=""><span class="dd-name">' + esc(c.name) + '</span><span class="dd-dial">' + c.code + '</span></div>';
+}
+function filterCodeList(ddId, q) {
+  q = q.trim().toLowerCase();
+  var list = COUNTRIES.filter(function (c) { return c.name.toLowerCase().indexOf(q) !== -1 || c.code.indexOf(q) !== -1; });
+  document.getElementById(ddId + '-list').innerHTML = list.map(renderCodeOption).join('');
+}
+function toggleCodeDropdown(id) {
+  var dd = document.getElementById(id);
+  dd.classList.toggle('open');
+  if (dd.classList.contains('open')) { var s = dd.querySelector('.dd-search'); if (s) { s.value = ''; filterCodeList(id, ''); setTimeout(function () { s.focus(); }, 0); } }
+}
+function selectCountryCode(el) {
+  var dd = el.closest('.code-dd');
+  setPhoneCountry({ iso: el.dataset.iso, code: el.dataset.code });
+  dd.classList.remove('open');
+}
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.code-dd.open').forEach(function (dd) { if (!dd.contains(e.target)) dd.classList.remove('open'); });
+});
+function setPhoneCountry(match) {
+  var dd = document.getElementById('dd-q');
+  dd.querySelector('.dd-toggle img').src = 'https://flagcdn.com/24x18/' + match.iso + '.png';
+  dd.querySelector('.dd-toggle .dd-code').textContent = match.code;
+  dd.querySelector('input[type=hidden]').value = match.code;
+}
+function countryByIso(iso) { return COUNTRIES.filter(function (c) { return c.iso === iso; })[0]; }
+(function detectCountry() {
+  if (GEO_FORCED === 'nl' || GEO_FORCED === 'ie') { setPhoneCountry(countryByIso(GEO_FORCED)); return; }  // the ad URL decides
+  fetch('https://ipapi.co/json/').then(function (r) { return r.json(); }).then(function (data) {
+    var iso = (data && data.country_code || '').toLowerCase();
+    if (!GEO_FORCED) setGeo(iso === 'nl' || iso === 'ie' ? iso : 'eu');
+    var match = countryByIso(iso);
+    if (match) setPhoneCountry(match);
+  }).catch(function () {});
+})();
+
+// ---- Shared helpers (same as the offer page) ----
+function offerUntilDate() { var d = new Date(); d.setDate(d.getDate() + 10); return d; }
+function formatOfferDate(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function toE164(countryDial, rawInput) {
+  var raw = (rawInput || '').trim();
+  if (raw.indexOf('00') === 0) raw = '+' + raw.slice(2);
+  if (raw.charAt(0) === '+') {
+    var d = raw.replace(/\D/g, '');
+    return /^\d{8,15}$/.test(d) ? '+' + d : null;
+  }
+  var cc = (countryDial || '').replace(/\D/g, '');
+  var local = raw.replace(/\D/g, '').replace(/^0+/, '');
+  var full = cc + local;
+  return /^\d{8,15}$/.test(full) && local.length >= 6 ? '+' + full : null;
+}
+function readUtms() {
+  var out = {};
+  try {
+    var q = new URLSearchParams(window.location.search);
+    ['utm_campaign', 'utm_content'].forEach(function (k) { if (q.get(k)) out[k] = q.get(k); });
+    if (out.utm_campaign || out.utm_content) localStorage.setItem('fs_utm', JSON.stringify(out));
+    else out = JSON.parse(localStorage.getItem('fs_utm') || '{}');
+  } catch (err) {}
+  return out;
+}
+function newLeadId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'l-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+var T0 = Date.now();
+
+// ---- Consultation request: sent the same way as the forms on the offer page, marked as coming from the quiz ----
+var leadSent = false;
+function submitLead(e, form) {
+  e.preventDefault();
+  if (leadSent) return;
+  var card = form.closest('.lead-form-card');
+  var errorEl = form.querySelector('.error');
+  var name = form.querySelector('[name=name]').value.trim();
+  var phone = form.querySelector('[name=phone]').value.trim();
+  var phoneCode = form.querySelector('[name=phone-code]').value;
+  var email = form.querySelector('[name=email]').value.trim();
+  function showError(msg) { errorEl.textContent = msg; errorEl.style.display = 'block'; }
+  if (!name) return showError('Please enter your name.');
+  if (!phone.replace(/\D/g, '')) return showError('Please enter your phone number.');
+  var e164 = toE164(phoneCode, phone);
+  if (!e164) return showError('Please check your phone number.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.');
+  errorEl.style.display = 'none';
+  leadSent = true;
+  var utms = readUtms();
+  var leadId = newLeadId();
+  var timeS = Math.round((Date.now() - T0) / 1000);
+  var untilDate = offerUntilDate();
+  card.querySelectorAll('.offer-until').forEach(function (el) { el.textContent = formatOfferDate(untilDate); });
+  var untilIso = untilDate.toISOString().slice(0, 10);
+  var firstName = name.split(/\s+/)[0];
+  var fnEl = card.querySelector('.lead-firstname'), fnWrap = card.querySelector('.lead-firstname-wrap');
+  if (fnEl && firstName) { fnEl.textContent = firstName; } else if (fnWrap) { fnWrap.style.display = 'none'; }
+  card.classList.add('submitted');
+  var cardTop = card.getBoundingClientRect().top;
+  if (cardTop < 20) window.scrollBy({ top: cardTop - 20, behavior: 'smooth' });
+  if (window.location.hostname === 'special-offer.fitosauna.com') {
+    fetch('/api/whatsapp-consent.php', {
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, phone: e164 })
+    }).catch(function (err) { console.error(err); });
+  }
+  var qp = quizProps();
+  window.dataLayer = window.dataLayer || [];
+  dataLayer.push({
+    event: 'specialoffer_form_submit',
+    email: email,
+    phone_number: e164,
+    lead_id: leadId,
+    lp_time_on_page_s: timeS,
+    lp_scroll_pct: 100,
+    lp_video_watched_pct: 0,
+    utm_campaign: utms.utm_campaign || '',
+    utm_content: utms.utm_content || '',
+    lp_country: GEO,
+    lp_form: 'quiz',
+    quiz_result: qp['Quiz result'],
+    offer_valid_until: untilIso
+  });
+  var props = {
+    '$email': email,
+    '$phone_number': e164,
+    'Lead ID': leadId,
+    'LP time on page (s)': timeS,
+    'Lead UTM campaign': utms.utm_campaign || '',
+    'Lead UTM content': utms.utm_content || '',
+    'Lead LP country': GEO,
+    'Lead form position': 'quiz',
+    'Offer valid until': untilIso
+  };
+  for (var k in qp) props[k] = qp[k];
+  window._learnq = window._learnq || [];
+  _learnq.push(['identify', props]);
+  try { localStorage.setItem('fs_lead', JSON.stringify({ id: leadId, email: email, ts: Date.now() })); } catch (err) {}
+}
+
+// ---- "Email me the detailed comparison": not a consultation request, so it has its own event ----
+var cmpSent = false;
+function submitCompare(e, form) {
+  e.preventDefault();
+  if (cmpSent) return;
+  var errorEl = form.querySelector('.error');
+  var email = form.querySelector('[name=email]').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errorEl.textContent = 'Please enter a valid email address.'; errorEl.style.display = 'block'; return; }
+  errorEl.style.display = 'none';
+  cmpSent = true;
+  var qp = quizProps(), utms = readUtms();
+  track('quiz_email_submit', { email: email, quiz_result: qp['Quiz result'], utm_campaign: utms.utm_campaign || '', utm_content: utms.utm_content || '' });
+  var props = { '$email': email, 'Lead LP country': GEO };
+  for (var k in qp) props[k] = qp[k];
+  window._learnq = window._learnq || [];
+  _learnq.push(['identify', props]);
+  _learnq.push(['track', 'Requested Sauna Comparison', qp]);
+  document.getElementById('cmp-card').classList.add('sent');
+}
+
+applyGeo();
+renderStep();
+</script>
+</body>
+</html>
